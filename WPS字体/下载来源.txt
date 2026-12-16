@@ -1,0 +1,35 @@
+Ubuntu 24.04 Noble 软件库，使用 APT 下载并校验
+fonts-arphic-gbsn00lp 2.11-16
+fonts-arphic-gkai00mp 2.11-16
+fonts-cascadia-code 2102.03-1
+fonts-croscore 20201225-2
+fonts-crosextra-caladea 20200211-2
+fonts-crosextra-carlito 20230309-2
+fonts-inter 4.0+ds-1
+fonts-ipafont-gothic 00303-21ubuntu1
+fonts-ipafont-mincho 00303-21ubuntu1
+fonts-jetbrains-mono 2.304+ds-4
+fonts-lato 2.015-1
+fonts-lxgw-wenkai 1.315+repack-1
+fonts-opensymbol 4:102.12+LibO24.2.7-0ubuntu0.24.04.7
+fonts-roboto-unhinted 2:0~20170802-3
+fonts-smiley-sans 2.0.1-1
+fonts-stix 1.1.1-5
+fonts-symbola 2.60-1.1
+fonts-texgyre 20180621-6
+fonts-texgyre-math 20180621-6
+fonts-wine 9.0~repack-4build3
+fonts-wqy-zenhei 0.9.45-8
+texlive-lang-chinese 2023.20240207-1
+ttf-mscorefonts-installer 3.8.1ubuntu1
+
+微软核心字体由 Ubuntu 包提供原始地址及 SHA256，下载后核对校验值，只提取字体。
+https://sourceforge.net/projects/corefonts/
+Aptos
+https://www.microsoft.com/en-us/download/details.aspx?id=106087
+Selawik
+https://github.com/microsoft/Selawik/releases/tag/1.01
+思源黑体、思源宋体
+https://github.com/adobe-fonts/source-han-sans/tree/release/OTF/SimplifiedChinese
+https://github.com/adobe-fonts/source-han-serif/tree/release/OTF/SimplifiedChinese
+Fandol 来自 Ubuntu texlive-lang-chinese，项目 https://ctan.org/pkg/fandol

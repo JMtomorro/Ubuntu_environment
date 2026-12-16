@@ -1,0 +1,13 @@
+JMAgendaDisplay.ttf — Reference lettering adapted for this slide. Other glyphs © 2017-2023 Adobe (http://www.adobe.com/). Additional source credits © 2010-2012 Google Corporation.
+JMAgendaSong.ttf — Reference lettering adapted for this slide. Other glyphs © 2017-2023 Adobe (http://www.adobe.com/). Additional source credits © 2010-2012 Google Corporation.
+JMQnADisplay.ttf — Reference lettering adapted for this slide. Other glyphs © 2017-2023 Adobe (http://www.adobe.com/). Additional source credits © 2010-2012 Google Corporation.
+JMQnAText.ttf — Reference lettering adapted for this slide. Other glyphs © 2017-2023 Adobe (http://www.adobe.com/). Additional source credits © 2010-2012 Google Corporation.
+JMSectionSlant.ttf — Reference lettering adapted for this slide. Other glyphs © 2017-2023 Adobe (http://www.adobe.com/). Additional source credits © 2010-2012 Google Corporation.
+JMSectionSong.ttf — Reference lettering adapted for this slide. Other glyphs © 2017-2023 Adobe (http://www.adobe.com/). Additional source credits © 2010-2012 Google Corporation.
+JMTalkSong.ttf — Reference lettering adapted for this slide. Other glyphs © 2017-2023 Adobe (http://www.adobe.com/). Additional source credits © 2010-2012 Google Corporation.
+JiangChengXieSong-900W.ttf — Copyright © 2017 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'.
+SourceHanSansCN-Bold.otf — Copyright © 2014, 2015 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'.
+SourceHanSerifCN-Heavy.otf — Copyright © 2017 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'.
+SourceHanSerifCN-Light.otf — Copyright © 2017 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.

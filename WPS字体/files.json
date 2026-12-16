@@ -1,0 +1,1472 @@
+{
+  "Fandol/FandolFang-Regular.otf": {
+    "size": 6961384,
+    "sha256": "d838ad32ce2244d8144f408c37fe71065aba6fbbc80759a4d2aa2033948d5bc9",
+    "source": "xz/Fandol"
+  },
+  "Fandol/FandolHei-Bold.otf": {
+    "size": 3581972,
+    "sha256": "42ca2de27b45e16a284768673b6205a5add9e17871ee0e7db9c0d03f061d96fd",
+    "source": "xz/Fandol"
+  },
+  "Fandol/FandolHei-Regular.otf": {
+    "size": 5808908,
+    "sha256": "4afa97aa8751e0118617df88272b58d43691b5cffb7ea024c4580496e9f34d28",
+    "source": "xz/Fandol"
+  },
+  "Fandol/FandolKai-Regular.otf": {
+    "size": 7790552,
+    "sha256": "ea7e7fb4f9b3ac694a68d43946e04d21deed6e8c29a7c2d3081e1a4138f2f827",
+    "source": "zip/FandolKai.zip"
+  },
+  "Fandol/FandolSong-Bold.otf": {
+    "size": 5777588,
+    "sha256": "ffa76a70e128947a4dd22151d5ee829b23e24ce3cb6fe8ad49891cd1c2d9e9b9",
+    "source": "xz/Fandol"
+  },
+  "Fandol/FandolSong-Regular.otf": {
+    "size": 4947904,
+    "sha256": "a3820003227d4abe31fe28b493200d94a849ccfd078b50a019264f70353020b0",
+    "source": "xz/Fandol"
+  },
+  "IPA/ipag.ttf": {
+    "size": 6235344,
+    "sha256": "503af4a8b84d1079b8e2e358dc7f7a7fb8cb7a1f212f35eaef6782dbfc75a55e",
+    "source": "xz/IPA"
+  },
+  "IPA/ipagp.ttf": {
+    "size": 6235712,
+    "sha256": "a63f6153841e56ec9df1b31a54d98d3f41d8aaa1c3d8df30a33502296f5b8068",
+    "source": "xz/IPA"
+  },
+  "IPA/ipam.ttf": {
+    "size": 8046712,
+    "sha256": "ab923870b9ea047179c14fa78eede8d3957b6bfed26577253b5f08f75c102a34",
+    "source": "xz/IPA"
+  },
+  "IPA/ipamp.ttf": {
+    "size": 8046048,
+    "sha256": "75c2fd0b6f3f2b2c56a95b7ac2236034a04e0b83605ffb6d149b6dcbbcfb06fb",
+    "source": "xz/IPA"
+  },
+  "Math/texgyrebonum-math.otf": {
+    "size": 527408,
+    "sha256": "d7b4245e4ec359940da7c9ddb982e49737455eaa29dafb809743cc1a58053147",
+    "source": "xz/Latin-Math"
+  },
+  "Math/texgyredejavu-math.otf": {
+    "size": 525008,
+    "sha256": "ba91f8855fbaf58b6be6bd385b9342828cf72061f90abe1e69fe9d2cb0514bac",
+    "source": "xz/Latin-Math"
+  },
+  "Math/texgyrepagella-math.otf": {
+    "size": 601220,
+    "sha256": "1f9e010f60e947d0e925910009b2ea85ad54edc7cefb106f8cdefb9ffd1d5f2f",
+    "source": "xz/Latin-Math"
+  },
+  "Math/texgyreschola-math.otf": {
+    "size": 596860,
+    "sha256": "fa33e0bc72f97c32ac1e943ea6a5a5a56c956ba54eb40e8904045800dae32304",
+    "source": "xz/Latin-Math"
+  },
+  "Math/texgyretermes-math.otf": {
+    "size": 532404,
+    "sha256": "e5ce42b4fe826b7ea4c0874359decf0b294439355c511a4794107a9924e2cd5a",
+    "source": "xz/Latin-Math"
+  },
+  "MicrosoftAptos/Aptos-Black-Italic.ttf": {
+    "size": 229832,
+    "sha256": "c2f8e133d5333ff022c044ee760ac0b0af22e4264a5f1411b9400936d4d1c71d",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Black.ttf": {
+    "size": 221476,
+    "sha256": "21334c0fe58b65d30cf0a850ef914a60f1ef5ae272456d1630020048551e66da",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Bold-Italic.ttf": {
+    "size": 228688,
+    "sha256": "eccb43dc63b966f97f49abc7031f0337411f64064f8df8ba98aa22a135cac35a",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Bold.ttf": {
+    "size": 221408,
+    "sha256": "ae318584be8737164e24842e0b27ab180ee6761c1bedd799f5a29c93a8a4e65c",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Display-Bold-Italic.ttf": {
+    "size": 229140,
+    "sha256": "698cf4a6325121430eec5e1da9fb2897f7285296438d15f7aa38fed895269f45",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Display-Bold.ttf": {
+    "size": 221872,
+    "sha256": "2863d62831c885e44134c72070efadd6aa7d7b487afcba46fdc6d2d5ffafaa37",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Display-Italic.ttf": {
+    "size": 228264,
+    "sha256": "158210574fea328266e6586c4df45394dcf746b7de891fc52671200521ca8298",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Display.ttf": {
+    "size": 221152,
+    "sha256": "049b18e4ca1780af39b00966491723565612eee9d18bc726f312b47372f58074",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-ExtraBold-Italic.ttf": {
+    "size": 229244,
+    "sha256": "5b77e9fa7c41dc0d677195ec4ae5a00aa4bcf52c2c71bc2509019194e287430d",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-ExtraBold.ttf": {
+    "size": 221904,
+    "sha256": "9e1637f5861fe67d7225782ab27206d55e660bb3fe6e34e99ca05655d502dc4c",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Italic.ttf": {
+    "size": 227868,
+    "sha256": "b37b9d734abe6dd9924f914d4a3fbba6b9fdbccb30fedb4fbd6f27131307e6c2",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Light-Italic.ttf": {
+    "size": 226696,
+    "sha256": "939fd4e6a16c979088953620ef9dd3e7dfedb3e375db404b959554b75225ec02",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Light.ttf": {
+    "size": 219484,
+    "sha256": "dbe7b9c8f07e8580ecee4c01befc4ff574cdf16bb2b90f88eaf945a9b662b0ba",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Mono-Bold-Italic.ttf": {
+    "size": 102668,
+    "sha256": "c37db2c4b70af5eff3e8d932201a1ef1ab219d01996ab9ae45c023212c86e57d",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Mono-Bold.ttf": {
+    "size": 98812,
+    "sha256": "d0c5fbc35f48eccce8b890abff13445a173ae5c8fb2de69f84cd06b97ee88a47",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Mono-Italic.ttf": {
+    "size": 102144,
+    "sha256": "a7be2fe98f3d3cc7e54dc0ea36626505adf6d88e52cc8502a3db7796d510068e",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Mono.ttf": {
+    "size": 98244,
+    "sha256": "8f31bec58e172359c99801268ea8a50e15bd1a2975a1cb982dfa340c69d844fa",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Narrow-Bold-Italic.ttf": {
+    "size": 250316,
+    "sha256": "ad58a2322d92bef51ccc15411a0cc0c4a6cd4b0519f30b92aaa5dfe5682f4a65",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Narrow-Bold.ttf": {
+    "size": 238116,
+    "sha256": "6c4b05b58c57e7affbd4fcd2c42aff6cefe347b353d0ba578b2ca064721e883a",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Narrow-Italic.ttf": {
+    "size": 248844,
+    "sha256": "fa30b8a2637ca294b4045961fccf02cb1e72f22777faee749d41305dc541d40a",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Narrow.ttf": {
+    "size": 238584,
+    "sha256": "3366e06e61643449cadb19c6d2a617d341915471b3985dc4049c58d8d4153253",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-SemiBold-Italic.ttf": {
+    "size": 228000,
+    "sha256": "054d97515b85fc0c8e4ff8af37c04ef238c48a2c3956e40425f57dec4903191d",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-SemiBold.ttf": {
+    "size": 221020,
+    "sha256": "3bd631a7ecb762df8aa7bca31b147db54d441babc83d91b96ba4a69d438880d9",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Serif-Bold-Italic.ttf": {
+    "size": 223316,
+    "sha256": "dc961989dcfdbf6cf8940b0912aaf6bdc1acb42483db6a537e569aa2a9d1db59",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Serif-Bold.ttf": {
+    "size": 202740,
+    "sha256": "c52b80075eb3c429640192f11c4ee780ea33b62f8af3c400671b6155d6f44954",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Serif-Italic.ttf": {
+    "size": 222964,
+    "sha256": "bcb5de1b7f43f7d67ee6975b33d092d3472f32ff156da147dc6e8c601c3e3d3b",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos-Serif.ttf": {
+    "size": 202436,
+    "sha256": "387b6b619117c1ad1449c8cb802a16b17eb92c41f3550f6f7574ed6e9fc7d3e5",
+    "source": "aptos"
+  },
+  "MicrosoftAptos/Aptos.ttf": {
+    "size": 220832,
+    "sha256": "01bbd2d3bd483045e1dbf4f106935cb86478b937f8d334258ad12eea60554a05",
+    "source": "aptos"
+  },
+  "MicrosoftCore/AndaleMo.TTF": {
+    "size": 105468,
+    "sha256": "48d9bc613917709d3b0e0f4a6d4fe33a5c544c5035dffe9e90bc11e50e822071",
+    "source": "core"
+  },
+  "MicrosoftCore/AriBlk.TTF": {
+    "size": 117028,
+    "sha256": "dad7c04acb26e23dfe4780e79375ca193ddaf68409317e81577a30674668830e",
+    "source": "core"
+  },
+  "MicrosoftCore/Arial.TTF": {
+    "size": 275572,
+    "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
+    "source": "core"
+  },
+  "MicrosoftCore/Arialbd.TTF": {
+    "size": 286620,
+    "sha256": "4044aa6b5bebbc36980206b45b0aaaaa5681552a48bcadb41746d5d1d71fd7b4",
+    "source": "core"
+  },
+  "MicrosoftCore/Arialbi.TTF": {
+    "size": 224692,
+    "sha256": "2f371cd9d96b3ac544519d85c16dc43ceacdfcea35090ee8ddf3ec5857c50328",
+    "source": "core"
+  },
+  "MicrosoftCore/Ariali.TTF": {
+    "size": 206132,
+    "sha256": "70ade233175a6a6675e4501461af9326e6f78b1ffdf787ca0da5ab0fc8c9cfd6",
+    "source": "core"
+  },
+  "MicrosoftCore/Comic.TTF": {
+    "size": 126364,
+    "sha256": "b82c53776058f291382ff7e008d4675839d2dc21eb295c66391f6fb0655d8fc0",
+    "source": "core"
+  },
+  "MicrosoftCore/Comicbd.TTF": {
+    "size": 111476,
+    "sha256": "873361465d994994762d0b9845c99fc7baa2a600442ea8db713a7dd19f8b0172",
+    "source": "core"
+  },
+  "MicrosoftCore/Georgia.TTF": {
+    "size": 142964,
+    "sha256": "7d0bb20c632bb59e81a0885f573bd2173f71f73204de9058feb68ce032227072",
+    "source": "core"
+  },
+  "MicrosoftCore/Georgiab.TTF": {
+    "size": 139584,
+    "sha256": "82d2fbadb88a8632d7f2e8ad50420c9fd2e7d3cbc0e90b04890213a711b34b93",
+    "source": "core"
+  },
+  "MicrosoftCore/Georgiai.TTF": {
+    "size": 156668,
+    "sha256": "1523f19bda6acca42c47c50da719a12dd34f85cc2606e6a5af15a7728b377b60",
+    "source": "core"
+  },
+  "MicrosoftCore/Georgiaz.TTF": {
+    "size": 158796,
+    "sha256": "c983e037d8e4e694dd0fb0ba2e625bca317d67a41da2dc81e46a374e53d0ec8a",
+    "source": "core"
+  },
+  "MicrosoftCore/Impact.TTF": {
+    "size": 136076,
+    "sha256": "00f1fc230ac99f9b97ba1a7c214eb5b909a78660cb3826fca7d64c3af5a14848",
+    "source": "core"
+  },
+  "MicrosoftCore/Times.TTF": {
+    "size": 330412,
+    "sha256": "4e98adeff8ccc8ef4e3ece8d4547e288ff85fdc9c7ca711a4599c234874bbe86",
+    "source": "core"
+  },
+  "MicrosoftCore/Timesbd.TTF": {
+    "size": 333900,
+    "sha256": "4357b63cef20c01661a53c5dae70ffd20cb4765503aaed6d38b17a57c5a90bff",
+    "source": "core"
+  },
+  "MicrosoftCore/Timesbi.TTF": {
+    "size": 238612,
+    "sha256": "192e1b0d18e90334e999a99f8c32808d6a2e74b3698b8cd90c943c2249a46549",
+    "source": "core"
+  },
+  "MicrosoftCore/Timesi.TTF": {
+    "size": 247092,
+    "sha256": "c25ae529b4cecdbca148b6ccb862ee0abad770af8b1fd29c8dba619d1b8da78a",
+    "source": "core"
+  },
+  "MicrosoftCore/Trebucbd.ttf": {
+    "size": 123828,
+    "sha256": "f65941f9487c0a0a3b7445996ecbbd24466d7ae76ea2a597ced55f438fa63838",
+    "source": "core"
+  },
+  "MicrosoftCore/Verdana.TTF": {
+    "size": 139640,
+    "sha256": "96ed14949ca4b7392cff235b9c41d55c125382abbe0c0d3c2b9dd66897cae0cb",
+    "source": "core"
+  },
+  "MicrosoftCore/Verdanab.TTF": {
+    "size": 136032,
+    "sha256": "c8f5065ba91680f596af3b0378e2c3e713b95a523be3d56ae185ca2b8f5f0b23",
+    "source": "core"
+  },
+  "MicrosoftCore/Verdanai.TTF": {
+    "size": 154264,
+    "sha256": "91b59186656f52972531a11433c866fd56e62ec4e61e2621a2dba70c8f19a828",
+    "source": "core"
+  },
+  "MicrosoftCore/Verdanaz.TTF": {
+    "size": 153324,
+    "sha256": "698e220f48f4a40e77af7eb34958c8fd02f1e18c3ba3f365d93bfa2ed4474c80",
+    "source": "core"
+  },
+  "MicrosoftCore/Webdings.TTF": {
+    "size": 118752,
+    "sha256": "10d099c88521b1b9e380b7690cbe47b54bb19396ca515358cfdc15ac249e2f5d",
+    "source": "core"
+  },
+  "MicrosoftCore/cour.ttf": {
+    "size": 302688,
+    "sha256": "6715838c52f813f3821549d3f645db9a768bd6f3a43d8f85a89cb6875a546c61",
+    "source": "core"
+  },
+  "MicrosoftCore/courbd.ttf": {
+    "size": 311508,
+    "sha256": "edf8a7c5bfcac2e1fe507faab417137cbddc9071637ef4648238d0768c921e02",
+    "source": "core"
+  },
+  "MicrosoftCore/courbi.ttf": {
+    "size": 234788,
+    "sha256": "66dbfa20b534fba0e203da140fec7276a45a1069e424b1b9c35547538128bbe8",
+    "source": "core"
+  },
+  "MicrosoftCore/couri.ttf": {
+    "size": 244156,
+    "sha256": "f3f6b09855b6700977e214aab5eb9e5be6813976a24f894bd7766e92c732fbe1",
+    "source": "core"
+  },
+  "MicrosoftCore/trebuc.ttf": {
+    "size": 126796,
+    "sha256": "ec3ffb302488251e1b67fb09dd578b364c5339e27c1cfb26eb627666236453d0",
+    "source": "core"
+  },
+  "MicrosoftCore/trebucbi.ttf": {
+    "size": 131188,
+    "sha256": "c0a6bdf31f9f2953b2f08a0c1734c892bc825f0fb17c604d420f7acf203a213b",
+    "source": "core"
+  },
+  "MicrosoftCore/trebucit.ttf": {
+    "size": 139288,
+    "sha256": "db56fdac7d3ba20b7aededcb6ee86c46687489d17b759e1708ea4e2d21e38410",
+    "source": "core"
+  },
+  "Selawik/selawk.ttf": {
+    "size": 44224,
+    "sha256": "e9d98518d8ac2817782a9a382430463a2e0793ea68350b695bb727d9a830ee1c",
+    "source": "zip/Selawik.zip"
+  },
+  "Selawik/selawkb.ttf": {
+    "size": 44068,
+    "sha256": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904",
+    "source": "zip/Selawik.zip"
+  },
+  "Selawik/selawkl.ttf": {
+    "size": 44232,
+    "sha256": "8e19d073091a1e869b5b0d48b925e605c0a4c6ece7df7b22a364fb065314c4c5",
+    "source": "zip/Selawik.zip"
+  },
+  "Selawik/selawksb.ttf": {
+    "size": 44192,
+    "sha256": "0a9e9d0549a10f24bef9b3a29e06fe6e0b5c21e7a784c503b048a307841a7783",
+    "source": "zip/Selawik.zip"
+  },
+  "Selawik/selawksl.ttf": {
+    "size": 44260,
+    "sha256": "8620960344f12093482cded984a1aafa5a57d24cbf7e9299da125ccf0e9d4102",
+    "source": "zip/Selawik.zip"
+  },
+  "SourceHan/SourceHanSansSC-Bold.otf": {
+    "size": 16963428,
+    "sha256": "df2b90f5bcc6d01dfc964cec5f6d535d6b6aebd26ed7fd79a9c1b3f2112fcb6b",
+    "source": "xz/SourceHan"
+  },
+  "SourceHan/SourceHanSansSC-Light.otf": {
+    "size": 16460112,
+    "sha256": "b6dfc945aae0daf9b15019f59c2f7b18d17da3b92f00c3ec32fb5f0333696d9c",
+    "source": "xz/SourceHan"
+  },
+  "SourceHan/SourceHanSansSC-Medium.otf": {
+    "size": 16546328,
+    "sha256": "1df61d31687d04fd2f928a3bb6ca6cd61f0e988cc267cf317f32406edbb49f70",
+    "source": "xz/SourceHan"
+  },
+  "SourceHan/SourceHanSansSC-Regular.otf": {
+    "size": 16529832,
+    "sha256": "f1d8611151880c6c336aabeac4640ef434fa13cbfbf1ffe82d0a71b2a5637256",
+    "source": "xz/SourceHan"
+  },
+  "SourceHan/SourceHanSerifSC-SemiBold.otf": {
+    "size": 24700532,
+    "sha256": "faf16caeaf207e1926e01af8d9f1a8e71b0e9d8f51bf3b5d9a78f9f30e7e3e31",
+    "source": "xz/SourceHan"
+  },
+  "TeXGyre/texgyreadventor-bold.otf": {
+    "size": 176096,
+    "sha256": "e373ae29c808c6d9149e3add46564f9acdb6ebfcd0ee311f6a55560226994720",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyreadventor-bolditalic.otf": {
+    "size": 175456,
+    "sha256": "d524c5596812aeee8fed5c81739056ada7a305b84591ea30e30c025b860b311d",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyreadventor-italic.otf": {
+    "size": 170968,
+    "sha256": "1f21a5a07c207f70785dd6cbe4fcb2e0a3f60823b219efb01790a72d8a61b3cb",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyreadventor-regular.otf": {
+    "size": 170364,
+    "sha256": "ee265c1c9728be9491c7f0d7fcdcb2f97bc35040a6dc1f9815265cee333e155b",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyrebonum-bold.otf": {
+    "size": 141140,
+    "sha256": "173710158270252ec1ddd5e69a07fc71853680c7188d67a84d794a465a4dff81",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyrebonum-bolditalic.otf": {
+    "size": 145488,
+    "sha256": "bd037941d21149ea0d650286537a3266fadfb03f91b4a5a78848ea5781befac9",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyrebonum-italic.otf": {
+    "size": 147120,
+    "sha256": "518836a0e5bd71f644ae131185be53b04fadb30ef7dbdc483deb5f69bd1fe47d",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyrebonum-regular.otf": {
+    "size": 142660,
+    "sha256": "8ad5a53ae61d710fe1773f4ecc7fdf6dde7df1df59faa4492a24def95077d6b3",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyrechorus-mediumitalic.otf": {
+    "size": 100924,
+    "sha256": "b26e0f8edc4c56d881be73c871fb3fbeed045873f9a3202ccad967256d192e65",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyrecursor-bold.otf": {
+    "size": 87288,
+    "sha256": "95e9755bfa05759e8d1f8fba21a919ba46091e1275aeb5bf831dffd9c93b041e",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyrecursor-bolditalic.otf": {
+    "size": 90360,
+    "sha256": "6aa5c41f489b898aa890c543e7dcd5e732c63894babc65569e01ee7e46533d82",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyrecursor-italic.otf": {
+    "size": 87536,
+    "sha256": "545f24a2a9e5dd5ace865fe5e80134f55a37794b36e26abae5424aebff600056",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyrecursor-regular.otf": {
+    "size": 84652,
+    "sha256": "0667deb48aa0e88be8f499c4d308e8b9116f290e7f969b0f5a34ee15c9644272",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyreheros-bold.otf": {
+    "size": 135204,
+    "sha256": "b170162835f4efc288886dd4231406dc47e19b614cf4416836635599d44a7d60",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyreheros-bolditalic.otf": {
+    "size": 135264,
+    "sha256": "166fc6d068d9c9974281555cb3d730365537a9b676ab269bb5163f5a75496505",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyreheros-italic.otf": {
+    "size": 139208,
+    "sha256": "6473df7fa107b3fb4be38973710afe22b0640c2ac076d5337cf126bed9aa108c",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyreheros-regular.otf": {
+    "size": 133600,
+    "sha256": "6ae1a09d5a940367b7aaaa91ee8bd8a2c333bfe193e7096e23f931357d62081f",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyreheroscn-bold.otf": {
+    "size": 133220,
+    "sha256": "ba3b1a5915994b4186d0debe81ed0a45f482fde1750a7bc59b4649f505e4c627",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyreheroscn-bolditalic.otf": {
+    "size": 138876,
+    "sha256": "af68d9d2e51c756a7b3ea05bbfc8501d561cbab7efd1c57da4202daf92b693e9",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyreheroscn-italic.otf": {
+    "size": 138940,
+    "sha256": "bbafd5028dd4631d5320ee8c3caafccf34548dff79496f5373596ef164ada288",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyreheroscn-regular.otf": {
+    "size": 132372,
+    "sha256": "1ecf653e4245d8e95e913fa43e3cf7cc8f25e2ff03ba16df7db1a9e83a401a7a",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyrepagella-bold.otf": {
+    "size": 219564,
+    "sha256": "dd4f9b69f0b24f1fb9be8634abf1fce2009e5c68a30842a3e9f5d6e535900abd",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyrepagella-bolditalic.otf": {
+    "size": 216296,
+    "sha256": "556fd64655a92bd9f5485ae2c03f7b9cdaf745a27a91d7edb3c3abde997206d2",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyrepagella-italic.otf": {
+    "size": 221936,
+    "sha256": "069bb27f48eb98a741715227fc6e4b7baf3639c29fc13925f70d1ed8884ac29a",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyrepagella-regular.otf": {
+    "size": 218100,
+    "sha256": "44e64260716d8f2bbe412baa1ee99b7c995190ac4573177c24def0b9200438c7",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyreschola-bold.otf": {
+    "size": 141752,
+    "sha256": "988c7b2a0ff0eae77d1df3338751b3c47a5e759117734a375b8e7f9de80e698b",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyreschola-bolditalic.otf": {
+    "size": 144864,
+    "sha256": "95f085da44c04817771f2a3a754b6eeb442b9a79e79f51dc3b0612e3cc0d75cc",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyreschola-italic.otf": {
+    "size": 143152,
+    "sha256": "2f45b8c394037951aaec73d947f0b0c3af715950f8f207c9f4290ba37a53a4d2",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyreschola-regular.otf": {
+    "size": 140596,
+    "sha256": "935b82e25f56b1d1276ca82793205e8ce254fbb37ebd38bedf7388cef21fbf44",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyretermes-bold.otf": {
+    "size": 139480,
+    "sha256": "2fb3e952065fa153c7e4e64e04b98b9d79225739b6025aa3f0f0782d299ff61e",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyretermes-bolditalic.otf": {
+    "size": 144180,
+    "sha256": "1bf6af99cb0e26c12951317032d79b96ae009551e59ccf02a5b24f325ecfec87",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyretermes-italic.otf": {
+    "size": 141324,
+    "sha256": "6dd103a1672e50568cd2f8a706ccd48443d44d7d073a59d2286f4e6f746575d6",
+    "source": "xz/Latin-Math"
+  },
+  "TeXGyre/texgyretermes-regular.otf": {
+    "size": 140932,
+    "sha256": "cc3fe7c707b81428d23d54df3eadd9228a2bf6a4d43125d94df56f5f63134659",
+    "source": "xz/Latin-Math"
+  },
+  "Wine/marlett.ttf": {
+    "size": 6232,
+    "sha256": "b55ed4b519aa410545be657ac3c5d0f80403fa4468e8ba27d287e4c3ff7e2312",
+    "source": "apt/fonts-wine"
+  },
+  "Wine/symbol.ttf": {
+    "size": 26268,
+    "sha256": "31a352d4ae4209fc0d80b4f4dfbf8ee7914b10578fafe450ad5d4c4e4a3d752e",
+    "source": "apt/fonts-wine"
+  },
+  "Wine/tahoma.ttf": {
+    "size": 145040,
+    "sha256": "53aa70b1c551b052406424fadda144c835235225a026a51c93862c1a8e5c1a70",
+    "source": "apt/fonts-wine"
+  },
+  "Wine/tahomabd.ttf": {
+    "size": 139144,
+    "sha256": "1f93ef1af00b1c75fb752172ffe1df58c7df24e84282f8a16ef4fa51a008d639",
+    "source": "apt/fonts-wine"
+  },
+  "Wine/wingding.ttf": {
+    "size": 9628,
+    "sha256": "a41631124eae5947fe143f36efd6e5c2f6fff75c8b79a9eb470bc0317fd6fbe5",
+    "source": "apt/fonts-wine"
+  },
+  "ancient-scripts/Symbola_hint.ttf": {
+    "size": 3165808,
+    "sha256": "af8bd8cc9c808272034651cb5ebf6c38370ae536fe631eb89462f127f11e793f",
+    "source": "xz/Latin-Math"
+  },
+  "arphic-gbsn00lp/gbsn00lp.ttf": {
+    "size": 5192076,
+    "sha256": "705ec2dba81eaee1208e4ed5d3ff23ab259292e8e0e163ea3de297ef1317007a",
+    "source": "xz/Arphic"
+  },
+  "arphic-gkai00mp/gkai00mp.ttf": {
+    "size": 4633128,
+    "sha256": "61519fb9bdda4a1a3aa02a12cbb76c2ef897ce879775d7ea2265d0a65fe54d16",
+    "source": "xz/Arphic"
+  },
+  "cascadia-code/CascadiaCode.ttf": {
+    "size": 378816,
+    "sha256": "00330c5b5ee9b4901409a27457f85e38162008c41f60d8bad43c5898b2f98d3b",
+    "source": "xz/Latin-Math"
+  },
+  "cascadia-code/CascadiaCodePL.ttf": {
+    "size": 404404,
+    "sha256": "f67b215bc08fae94b481a05f74b9dfaaef849a83ed1e6d005183f62c70adfa1f",
+    "source": "xz/Latin-Math"
+  },
+  "cascadia-code/CascadiaMono.ttf": {
+    "size": 363112,
+    "sha256": "72a5ff7ec97482918946c5ea421587b4490f9954b90544151a5f5ba2d880dd06",
+    "source": "xz/Latin-Math"
+  },
+  "cascadia-code/CascadiaMonoPL.ttf": {
+    "size": 388564,
+    "sha256": "228674a81f0e865f1f0be5e8168606e44824465a2497f4ea7a046be77e29733d",
+    "source": "xz/Latin-Math"
+  },
+  "croscore/Arimo-Bold.ttf": {
+    "size": 481924,
+    "sha256": "10724c3733f60cdec733da1a439de9100e1593ceb219cc4d03c443bef1feb9b6",
+    "source": "xz/Latin-Math"
+  },
+  "croscore/Arimo-BoldItalic.ttf": {
+    "size": 492528,
+    "sha256": "8e057ec4b127ee4242b35cf66f31b558aa46eb5e6808047324bf2a6f1e8c86a6",
+    "source": "xz/Latin-Math"
+  },
+  "croscore/Arimo-Italic.ttf": {
+    "size": 490776,
+    "sha256": "5f4917a32312ba8a011502e2147567d678984d820223367a2a4c5d6dda2a758c",
+    "source": "xz/Latin-Math"
+  },
+  "croscore/Arimo-Regular.ttf": {
+    "size": 478456,
+    "sha256": "5c315974260455a02fad62495a0ae9a783bb53f0eccf807deb75c7967e7a81d6",
+    "source": "xz/Latin-Math"
+  },
+  "croscore/Cousine-Bold.ttf": {
+    "size": 298032,
+    "sha256": "1f224341677c5ceaa717417d1cb94efbdb276801b3ab1ccea697eb3a8057b6ac",
+    "source": "xz/Latin-Math"
+  },
+  "croscore/Cousine-BoldItalic.ttf": {
+    "size": 308612,
+    "sha256": "82755a6d4b12067daabf89eb5bf48d52b9fea4073a59792d331651510a901728",
+    "source": "xz/Latin-Math"
+  },
+  "croscore/Cousine-Italic.ttf": {
+    "size": 306828,
+    "sha256": "64e8ed603232b28eceebe0d18838a5e62297605203b33720d775ed628cdc222b",
+    "source": "xz/Latin-Math"
+  },
+  "croscore/Cousine-Regular.ttf": {
+    "size": 296800,
+    "sha256": "829e776e4929eb6467838b92c7b700085fac2073801e6b54b224661affb34688",
+    "source": "xz/Latin-Math"
+  },
+  "croscore/Tinos-Bold.ttf": {
+    "size": 570480,
+    "sha256": "971d6af5fcb3a0c05535a92a635fb63a86ea5eb935639c9b864be33f3bfaba80",
+    "source": "xz/Latin-Math"
+  },
+  "croscore/Tinos-BoldItalic.ttf": {
+    "size": 552500,
+    "sha256": "0cd67b90617a03a69a815e758d0649d00f2be48a0cb570615e94e8e5a13aae2e",
+    "source": "xz/Latin-Math"
+  },
+  "croscore/Tinos-Italic.ttf": {
+    "size": 539624,
+    "sha256": "0f949a3fa0e23cd0ca94a0c4784bd8f9efb99c20070b9f73b5fd592b49c092ad",
+    "source": "xz/Latin-Math"
+  },
+  "croscore/Tinos-Regular.ttf": {
+    "size": 535480,
+    "sha256": "cf264a22292950ca1679b2ade07e9e6ecb26c649ab70975d0e113f979efa827a",
+    "source": "xz/Latin-Math"
+  },
+  "crosextra/Caladea-Bold.ttf": {
+    "size": 84492,
+    "sha256": "ae3cb2dcbc925809dd29d2a44e9802211cab66be541bacbfc9c08c74b27c3742",
+    "source": "zip/Crosextra.zip"
+  },
+  "crosextra/Caladea-BoldItalic.ttf": {
+    "size": 83356,
+    "sha256": "ccabaa7b7e2fdf253d2b1a5fa699dd8a3df8d835a9eb285ad82631a677eb76c0",
+    "source": "zip/Crosextra.zip"
+  },
+  "crosextra/Caladea-Italic.ttf": {
+    "size": 83780,
+    "sha256": "4359a8e24f748b6447b1ff6d7a174febe70961d29f8bb8634b56dacd740a3deb",
+    "source": "zip/Crosextra.zip"
+  },
+  "crosextra/Caladea-Regular.ttf": {
+    "size": 81600,
+    "sha256": "f1e899278b7b4491aba5b6a8253c4b04c050cc59b21865be5c37559a775153cd",
+    "source": "zip/Crosextra.zip"
+  },
+  "crosextra/Carlito-Bold.ttf": {
+    "size": 682468,
+    "sha256": "bb5d20f79b82599ec72983597437373a80f2d2085fa91fc144fd74e876a594db",
+    "source": "zip/Crosextra.zip"
+  },
+  "crosextra/Carlito-BoldItalic.ttf": {
+    "size": 808508,
+    "sha256": "b32928186c119599e03ca6a1ffc680fdcb7fac95772f4b95d989cf6cd3861517",
+    "source": "zip/Crosextra.zip"
+  },
+  "crosextra/Carlito-Italic.ttf": {
+    "size": 615236,
+    "sha256": "0b019225e58d702bfedcbd35c21696769f8ee115cb6343f84c2f240312450d1c",
+    "source": "zip/Crosextra.zip"
+  },
+  "crosextra/Carlito-Regular.ttf": {
+    "size": 628032,
+    "sha256": "f6418f708baede9789daef5d458c0f53d2a888af9820e8062934e504fedc6595",
+    "source": "zip/Crosextra.zip"
+  },
+  "inter/Inter-Black.otf": {
+    "size": 619772,
+    "sha256": "1dc81aa64047bfb4246ece435105ec85944f575744d6d850ab7a287fe6b640e7",
+    "source": "xz/Latin-Math"
+  },
+  "inter/Inter-BlackItalic.otf": {
+    "size": 592516,
+    "sha256": "c73f44b7d9c1c9661f743042d1eec053ca539c0f667b7174f0fc616ca619321e",
+    "source": "xz/Latin-Math"
+  },
+  "inter/Inter-Bold.otf": {
+    "size": 626056,
+    "sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
+    "source": "xz/Latin-Math"
+  },
+  "inter/Inter-BoldItalic.otf": {
+    "size": 604316,
+    "sha256": "0c9f737ae44cc19dd2962733f6e1a00aa4a53768efc7dd98cd29d3609db311dd",
+    "source": "xz/Latin-Math"
+  },
+  "inter/Inter-ExtraBold.otf": {
+    "size": 627736,
+    "sha256": "2012ceaf1470372c415f95c00495a1ad1ebdcd1cd6a6225808f011d459a9b12a",
+    "source": "xz/Latin-Math"
+  },
+  "inter/Inter-ExtraBoldItalic.otf": {
+    "size": 603412,
+    "sha256": "3587d8a8778fbea2048b988131c3c63ee13ef147f96181dd576c8e294426927d",
+    "source": "xz/Latin-Math"
+  },
+  "inter/Inter-ExtraLight.otf": {
+    "size": 588780,
+    "sha256": "b146e6b5c6f991616fc37b227c0195d708034693b4fc8d7cbd92bc47de2b3424",
+    "source": "xz/Latin-Math"
+  },
+  "inter/Inter-ExtraLightItalic.otf": {
+    "size": 579096,
+    "sha256": "d276c98f37003eaab19dbbc8d9679bc181c651532d49c5b33a382dbb04947f3f",
+    "source": "xz/Latin-Math"
+  },
+  "inter/Inter-Italic.otf": {
+    "size": 586752,
+    "sha256": "f065eb148431a276995ba88b79e9225e4aa05f05b3bfeb857cf0457dcc1064a9",
+    "source": "xz/Latin-Math"
+  },
+  "inter/Inter-Light.otf": {
+    "size": 607704,
+    "sha256": "dce4a03976780ed6ddf6e3f7652f27df14f5dbee9238053d54dfb672dd6e67c0",
+    "source": "xz/Latin-Math"
+  },
+  "inter/Inter-LightItalic.otf": {
+    "size": 588860,
+    "sha256": "65b7ad3223e557ccf8d2f4fccfc519af5b569ae5ded7d4d0b72ea6352f1bedb8",
+    "source": "xz/Latin-Math"
+  },
+  "inter/Inter-Medium.otf": {
+    "size": 622088,
+    "sha256": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
+    "source": "xz/Latin-Math"
+  },
+  "inter/Inter-MediumItalic.otf": {
+    "size": 599652,
+    "sha256": "c8cc004155d275ad9e92edf33d50f5f67f3200d7fe66725e25e3e510d6ac968d",
+    "source": "xz/Latin-Math"
+  },
+  "inter/Inter-Regular.otf": {
+    "size": 605092,
+    "sha256": "be6d709dcb730ddaf050cbdae6fe89bd56d5d14dc66885639bbf6f06bd03521b",
+    "source": "xz/Latin-Math"
+  },
+  "inter/Inter-SemiBold.otf": {
+    "size": 624244,
+    "sha256": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e",
+    "source": "xz/Latin-Math"
+  },
+  "inter/Inter-SemiBoldItalic.otf": {
+    "size": 602496,
+    "sha256": "98d8779d2fb0a90cf62125e2ea191b6124ceb971e07a9463d3b397f6e2b87933",
+    "source": "xz/Latin-Math"
+  },
+  "inter/Inter-Thin.otf": {
+    "size": 576484,
+    "sha256": "d83920c4155b5a240c972d52a2fef7ad1a84731156b4585ec284e2859c597502",
+    "source": "xz/Latin-Math"
+  },
+  "inter/Inter-ThinItalic.otf": {
+    "size": 571792,
+    "sha256": "528ec358da9db8e9a12d543cc06669d8d86fafe819f326bfc20f3715b91c47ef",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-Black.otf": {
+    "size": 617468,
+    "sha256": "c0ebb676933a45d73d16fea70c875f9f2b711b585c69b15962b7f2a890b5f8e8",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-BlackItalic.otf": {
+    "size": 590272,
+    "sha256": "486c8d283540fca65531ac597f8d5a2c0c2390d0c23a9032d57384cc6198b26e",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-Bold.otf": {
+    "size": 623440,
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-BoldItalic.otf": {
+    "size": 598040,
+    "sha256": "b270376b86cf881f884c299f1fe10572b9410cf0fb8ed8f94a1bfb898a1bb6ee",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-ExtraBold.otf": {
+    "size": 624384,
+    "sha256": "7f233cb770bedfb0e4d1d5bada87dade7505513b020ca4b1ae2566fa358263b4",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-ExtraBoldItalic.otf": {
+    "size": 598520,
+    "sha256": "443df67d13e08803d8834234b717724b6e6c9667fd723bdbad2a827a6b5f6d12",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-ExtraLight.otf": {
+    "size": 582436,
+    "sha256": "d0080372a37205bdd6685dfcd114f83cdcea50e8cb757a5f214c575770deda9a",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-ExtraLightItalic.otf": {
+    "size": 573696,
+    "sha256": "d997fa8b831a71193e7f5c53e766833d2c3c02dfb65ae659f4d59e604796c5e0",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-Italic.otf": {
+    "size": 582048,
+    "sha256": "d714005812f29b5520bf14f3c7686c1cc245b7a07268bd913706ff7dcf8ad3fa",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-Light.otf": {
+    "size": 601544,
+    "sha256": "15ffcace125a2efd9cad65b5ca7a9f507e57a1e4d001c07353d3f45ec5e63f0a",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-LightItalic.otf": {
+    "size": 585592,
+    "sha256": "d510f21cb9dbfbda94c89b6836ef0942ab2ba4068cc4841aa7396ee9de5e2320",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-Medium.otf": {
+    "size": 617500,
+    "sha256": "cf438d4cd4979fda59150c773af3381d5b18627826672234846722bb6d06b86c",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-MediumItalic.otf": {
+    "size": 594688,
+    "sha256": "ca1760ec23b871848a736783e5e56c7a953666ff10e1720ddfd919bdcc969956",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-Regular.otf": {
+    "size": 602892,
+    "sha256": "42263268dce7a1217d590dd44675fa624438cc767b3c37e9a149f2a40c406ca0",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-SemiBold.otf": {
+    "size": 619088,
+    "sha256": "12aec2b9f93d2c7a977dad5dac3427516b15e7041b578052b0aba9f9a9b0774f",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-SemiBoldItalic.otf": {
+    "size": 596444,
+    "sha256": "556c475ab21ae1da0b3f1bd2d64eb131081cdf29da8dfb47295e99cbcbc27c26",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-Thin.otf": {
+    "size": 570460,
+    "sha256": "635ca2fcfbc6d9e8b25162590d47adc2d2407050d2712dcb2899fa9008ac9ebc",
+    "source": "xz/Latin-Math"
+  },
+  "inter/InterDisplay-ThinItalic.otf": {
+    "size": 565900,
+    "sha256": "d3be8f843680e026ac7a28a9b9aa264f58b073c57a9a33ac9c061c4b71aee519",
+    "source": "xz/Latin-Math"
+  },
+  "jetbrains-mono/JetBrainsMono-Bold.ttf": {
+    "size": 270392,
+    "sha256": "587fe1c01c3c1a8c579edd0d213476b3db625269bd5f43a7ec4ead6826f64557",
+    "source": "xz/Latin-Math"
+  },
+  "jetbrains-mono/JetBrainsMono-BoldItalic.ttf": {
+    "size": 276588,
+    "sha256": "1d7af56681e8722853c671e48b0256a57f65c838c2e059fe757b897544175e59",
+    "source": "xz/Latin-Math"
+  },
+  "jetbrains-mono/JetBrainsMono-ExtraBold.ttf": {
+    "size": 272092,
+    "sha256": "b2abcdfa8d00eb1b6fc7f76834ca2f73eafe06d30e5fca80c04f53b1a7fe436a",
+    "source": "xz/Latin-Math"
+  },
+  "jetbrains-mono/JetBrainsMono-ExtraBoldItalic.ttf": {
+    "size": 278396,
+    "sha256": "24872eaaa726ec1d0b2f7f0d4445885ca2b38b66c7896737d8c84553759cc171",
+    "source": "xz/Latin-Math"
+  },
+  "jetbrains-mono/JetBrainsMono-ExtraLight.ttf": {
+    "size": 267368,
+    "sha256": "17f916f69c0ebe62fc932b8df4ffdbb552164f119e67074eedade23acaa13a1f",
+    "source": "xz/Latin-Math"
+  },
+  "jetbrains-mono/JetBrainsMono-ExtraLightItalic.ttf": {
+    "size": 271080,
+    "sha256": "99328dc37297404ee6922df70d57c57ad2f94aee592dc42481f409afee7c1d5d",
+    "source": "xz/Latin-Math"
+  },
+  "jetbrains-mono/JetBrainsMono-Italic.ttf": {
+    "size": 273616,
+    "sha256": "51442f65872655c8644f1e434317ad72fe1bd3f771d25d1dd150e9190b75e741",
+    "source": "xz/Latin-Math"
+  },
+  "jetbrains-mono/JetBrainsMono-Light.ttf": {
+    "size": 269428,
+    "sha256": "ad643e31aa029665d3275dac4d2e432f6f962e4f9b546a7f3ebe12c35bf7476b",
+    "source": "xz/Latin-Math"
+  },
+  "jetbrains-mono/JetBrainsMono-LightItalic.ttf": {
+    "size": 273924,
+    "sha256": "d57a68062cfecc1b5e889c475ea5bcff6446d2ada9cd757b7132665dbdb6061f",
+    "source": "xz/Latin-Math"
+  },
+  "jetbrains-mono/JetBrainsMono-Medium.ttf": {
+    "size": 266828,
+    "sha256": "712b76d2f7cabaa50799d5775b8de657b8ca07dd3abb95bd793effb71b754c8d",
+    "source": "xz/Latin-Math"
+  },
+  "jetbrains-mono/JetBrainsMono-MediumItalic.ttf": {
+    "size": 273580,
+    "sha256": "77ac7f5b44bf2fb9e1c3e90f3443ec2ea7e0722e857633158b0291b167fd8380",
+    "source": "xz/Latin-Math"
+  },
+  "jetbrains-mono/JetBrainsMono-Regular.ttf": {
+    "size": 266776,
+    "sha256": "bb03b32b13f66bb799975d478d3725fbed9101728d46ffda995e87d7847fda2d",
+    "source": "xz/Latin-Math"
+  },
+  "jetbrains-mono/JetBrainsMono-SemiBold.ttf": {
+    "size": 269932,
+    "sha256": "13c4bd0da656e9f3eff6bc7aaa2e0c6d20579082a533dac9bfcb6be46ec369f5",
+    "source": "xz/Latin-Math"
+  },
+  "jetbrains-mono/JetBrainsMono-SemiBoldItalic.ttf": {
+    "size": 276588,
+    "sha256": "53a4e917d28f613fa789569547b48a25611854f9d9af444bc7a825fb419f5c63",
+    "source": "xz/Latin-Math"
+  },
+  "jetbrains-mono/JetBrainsMono-Thin.ttf": {
+    "size": 263892,
+    "sha256": "820b6fc13a61a3c5f9a58eb51b83ab3c2d78645a80aad7842ce3b25d2d087b21",
+    "source": "xz/Latin-Math"
+  },
+  "jetbrains-mono/JetBrainsMono-ThinItalic.ttf": {
+    "size": 269804,
+    "sha256": "e871d05952ec6f9745f3a600d6b52918133da0564d9f935376b3b9f5171074a0",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-Black.ttf": {
+    "size": 614544,
+    "sha256": "4ed66fa3928ae769205635c916b4f9e6a63f6a77f5d9693ac31a83d0d96ae1ef",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-BlackItalic.ttf": {
+    "size": 672480,
+    "sha256": "0ae5310fe1ed156ab6af26a8c0be61aee44c166896765d5a9473670ad9c28dbc",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-Bold.ttf": {
+    "size": 657188,
+    "sha256": "bf1b8130069b44b9148eeece35e5423bedac49777ba746615b826b8276574a7b",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-BoldItalic.ttf": {
+    "size": 699008,
+    "sha256": "e2f9244fdcd20840f2480f91370cea885bf99230c49d153199fa64853ad74b69",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-Hairline.ttf": {
+    "size": 584784,
+    "sha256": "80dc280e8a05b80d7a566a15b379bba422a776e5bc58b92a9b8f3a9bbea7eb03",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-HairlineItalic.ttf": {
+    "size": 609436,
+    "sha256": "9e469d156b0471556f202358939cc7fd2cab421659e3a3638136431d3c46ec8b",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-Heavy.ttf": {
+    "size": 665420,
+    "sha256": "4ce7ec20cd9c391b271b4149ad8cf5a71301d98965403f14fc5530d017146dbb",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-HeavyItalic.ttf": {
+    "size": 698924,
+    "sha256": "4c9af8df580f1b7a2e3336d69b225a38364a636dc014d8fd9c2b72adea68dd2d",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-Italic.ttf": {
+    "size": 723544,
+    "sha256": "8c863f833b12bc8486671d26e3a58b13b0f9eaff1d6b10398e7c107a9b7ee05a",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-Light.ttf": {
+    "size": 644556,
+    "sha256": "e9d59afb6d9cb9cf6e8d8159d4639d5b577e29efc64a15182f228659cfc1e818",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-LightItalic.ttf": {
+    "size": 658212,
+    "sha256": "8926c41622b7400d7f6f7dbf31cea50495f31230cf40904b8b83e634bf3cf6c6",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-Medium.ttf": {
+    "size": 637068,
+    "sha256": "be8bbf7105500e8fc1f9429307fb396905a0e6cff63fe1eb751bb319d0f1b0db",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-MediumItalic.ttf": {
+    "size": 695588,
+    "sha256": "0739be048a122e3abb0cb731b49f6c07ac212a54eb182ebaa25a65829d5ac0cf",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-Regular.ttf": {
+    "size": 657212,
+    "sha256": "6f6940be0835c3ddec9199e5fc42be4cbc61ebcfd58c623fdf719366253f1780",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-Semibold.ttf": {
+    "size": 669228,
+    "sha256": "2dc5d31e2cf1e29f3430eb2dfa1ba9911e08ee401b61dd12f40e0acb047a17a3",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-SemiboldItalic.ttf": {
+    "size": 698028,
+    "sha256": "0aa594079c213d1dba417a2fc34b8170445d0f03af02a3b35f16b9b775eef398",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-Thin.ttf": {
+    "size": 627220,
+    "sha256": "11b51a8bb6361be3e4642de40b49c210ecb4a19b8bf630f3335ff07813726f3b",
+    "source": "xz/Latin-Math"
+  },
+  "lato/Lato-ThinItalic.ttf": {
+    "size": 654216,
+    "sha256": "c8ad5351e800f8286890a4c8a57d849207cb930287caeb40c4ffbe538f2f3e0e",
+    "source": "xz/Latin-Math"
+  },
+  "libreoffice/opens___.ttf": {
+    "size": 208872,
+    "sha256": "dcfa7a7fea8f6f7fdb541935a6a92a7501259d84e6486b20b98da0f371f64eee",
+    "source": "apt/fonts-opensymbol"
+  },
+  "lxgw-wenkai/LXGWWenKai-Bold.ttf": {
+    "size": 18252260,
+    "sha256": "a2692a0c0dac9c954a17789ec3509c6ff0c42a007d43438e5a9816782b1a45f5",
+    "source": "xz/LXGW"
+  },
+  "lxgw-wenkai/LXGWWenKai-Light.ttf": {
+    "size": 21045136,
+    "sha256": "775b332403589fdae6db147110917d654292a36a716c6e0cb48c70f233c0e9ec",
+    "source": "xz/LXGW"
+  },
+  "lxgw-wenkai/LXGWWenKai-Regular.ttf": {
+    "size": 18769824,
+    "sha256": "6cbc11b78b741b661930569c92d03e7926c29b66af7a10da1af355baa2acef9c",
+    "source": "xz/LXGW"
+  },
+  "lxgw-wenkai/LXGWWenKaiMono-Bold.ttf": {
+    "size": 18262572,
+    "sha256": "81c5f2bc898e8f1d2c859d2473ead9e60e17fea5264a96f4516f8c4f7b1f4f82",
+    "source": "xz/LXGW"
+  },
+  "lxgw-wenkai/LXGWWenKaiMono-Light.ttf": {
+    "size": 21054388,
+    "sha256": "65a45fc6fb3a270836a536ef9f75e5be63bc2703ee23af55ff1a5536c9990239",
+    "source": "xz/LXGW"
+  },
+  "lxgw-wenkai/LXGWWenKaiMono-Regular.ttf": {
+    "size": 18789936,
+    "sha256": "0673ddbeb6ee1ab0b0eef38696efd0269e18f54e9f8586ff7828e6da7b6ec1e4",
+    "source": "xz/LXGW"
+  },
+  "roboto/Roboto-Black.ttf": {
+    "size": 306428,
+    "sha256": "bbd81322180b38dee7c61668970af6159f7fd180eac6bf615f3d1e06f878d3f0",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/Roboto-BlackItalic.ttf": {
+    "size": 330448,
+    "sha256": "923a413d6185c47543a9d6eaf517c6fb168bc745f90157d3d6092dfde3eef338",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/Roboto-Bold.ttf": {
+    "size": 306940,
+    "sha256": "36f3709dea3e3ce3c6aedc058079e55980825f898f1e901d091c73c40de8bab1",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/Roboto-BoldItalic.ttf": {
+    "size": 332160,
+    "sha256": "63d368b094a9bde61447b410b4261b30569eef1bf2094a52de9828121ba7baf7",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/Roboto-Italic.ttf": {
+    "size": 328640,
+    "sha256": "5cd9337020d0b1593bae42dcca5cfc0fb86f5806ef469d66d09eae1e56ce346b",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/Roboto-Light.ttf": {
+    "size": 307192,
+    "sha256": "e5c6b2b3cad15fd7dd820970eb859635d75bb2155b1a70f78a0668f8ba6d6eef",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/Roboto-LightItalic.ttf": {
+    "size": 332172,
+    "sha256": "a9d2a1c8bbd8b4fea43d2d4027e8d71c39d821831cff4cde97a8e0a723e310bf",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/Roboto-Medium.ttf": {
+    "size": 306536,
+    "sha256": "7984aafeaf437899ce89b251d2875fc5048cb7d290152eac070239cca7ff726c",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/Roboto-MediumItalic.ttf": {
+    "size": 330796,
+    "sha256": "48eefc3c8e548f21df2e9b18e06e40834a203e2ff09deed0a09a2c83536c0582",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/Roboto-Regular.ttf": {
+    "size": 305608,
+    "sha256": "797e35f7f5d6020a5c6ea13b42ecd668bcfb3bbc4baa0e74773527e5b6cb3174",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/Roboto-Thin.ttf": {
+    "size": 307664,
+    "sha256": "52cab88c2fe93c21152b483763745976861be2e3cc093554155f8a3b24de5b97",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/Roboto-ThinItalic.ttf": {
+    "size": 329700,
+    "sha256": "07af4624ab4233724dce0cc0a8e96e59114f754d8fdea94755fcc867445de6ac",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/RobotoCondensed-Bold.ttf": {
+    "size": 303944,
+    "sha256": "7f109b2b6d72e7563522d3c3d2c6c8b79ec5a711bfdf483b93e345eab5b5ef94",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/RobotoCondensed-BoldItalic.ttf": {
+    "size": 330504,
+    "sha256": "6dcbc5c98d5d61038a7cb5f4e7d53d628ec4e29dd4a37239018d8c377ed1daa3",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/RobotoCondensed-Italic.ttf": {
+    "size": 329372,
+    "sha256": "718ec69846837362c43937caf7fe1a72a5392ee60454ee54981050ee389ed43b",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/RobotoCondensed-Light.ttf": {
+    "size": 302300,
+    "sha256": "54ac590712c9e832c0980b9c647520c93052d24f2d610b6bafde3a08ed93ace6",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/RobotoCondensed-LightItalic.ttf": {
+    "size": 332504,
+    "sha256": "dcb71d1f714be7850c359334ecfa0d3342809b9418e10adaa80987d6ed15144c",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/RobotoCondensed-Medium.ttf": {
+    "size": 303604,
+    "sha256": "660d652c17a99d0b4a3f9b7072701bfb4421bb0bce29b2baf096a193d5564bde",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/RobotoCondensed-MediumItalic.ttf": {
+    "size": 330348,
+    "sha256": "a000e42780bb486ecb7bc842ee699257d7399997886f9b7d7884d39106ccfd6f",
+    "source": "xz/Latin-Math"
+  },
+  "roboto/RobotoCondensed-Regular.ttf": {
+    "size": 300664,
+    "sha256": "936069d5e46da383bff37b629a73e0bfb8b8ac7bc54cfb927fb700f6a890e9aa",
+    "source": "xz/Latin-Math"
+  },
+  "smiley-sans/SmileySans-Oblique.ttf": {
+    "size": 2610952,
+    "sha256": "82cfce91d15be1aa06e1fdd4106a898dd72618d99da0f758996aba750587d166",
+    "source": "xz/Latin-Math"
+  },
+  "stix-word/STIX-Bold.otf": {
+    "size": 206200,
+    "sha256": "83ac0634568840d9a5ab5db46535d74f45e52a1af3ae8713c9d2c7dcd15eb803",
+    "source": "xz/Latin-Math"
+  },
+  "stix-word/STIX-BoldItalic.otf": {
+    "size": 172348,
+    "sha256": "584ef8059f13bcd2c4466acde41eb7876ce339c1af8cab0ec7121453391b281f",
+    "source": "xz/Latin-Math"
+  },
+  "stix-word/STIX-Italic.otf": {
+    "size": 175332,
+    "sha256": "2a6129711c24f81a5ce4d1a9022caff411b9b9b6b918a2f56fb0d78972d2e467",
+    "source": "xz/Latin-Math"
+  },
+  "stix-word/STIX-Regular.otf": {
+    "size": 426932,
+    "sha256": "73b6d579f94b4870856e4ae8ddc19cd31b353078a02db57edf93ee8ca5049f45",
+    "source": "xz/Latin-Math"
+  },
+  "stix-word/STIXMath-Regular.otf": {
+    "size": 476872,
+    "sha256": "ffa86ff85660f452fe916ada2805026bde5b9b0d1e6ffafb5f73972675ecfd40",
+    "source": "xz/Latin-Math"
+  },
+  "wqy/wqy-zenhei.ttc": {
+    "size": 16791251,
+    "sha256": "79c18ebe7b811951e8311bad7103ebeae8c337ed9988ea69e8a78a66cfe029b9",
+    "source": "apt/fonts-wqy-zenhei"
+  },
+  "prior/AnswerPresentation/JMTalkCover/JMAgendaDisplay.ttf": {
+    "size": 3461412,
+    "sha256": "9aba2cea78754fb32cd2506cfdd5afe5d676c9ea767c36cbba9039db4befef35",
+    "source": "xz/Presentation"
+  },
+  "prior/AnswerPresentation/JMTalkCover/JMAgendaSong.ttf": {
+    "size": 3490100,
+    "sha256": "f66a1f4cc2f2eb723e239275bc5f96c0999b1fbf56a2a1679cad457ce93a58fa",
+    "source": "xz/Presentation"
+  },
+  "prior/AnswerPresentation/JMTalkCover/JMQnADisplay.ttf": {
+    "size": 3592592,
+    "sha256": "958eb172e930b51acbe4940c589184fa5e1139353cee35a7c7c0a29ed249bb32",
+    "source": "xz/Presentation"
+  },
+  "prior/AnswerPresentation/JMTalkCover/JMQnAText.ttf": {
+    "size": 3585436,
+    "sha256": "3adf43340d77190dffe0714d5cdd8acd4852869bf462bc785c2d85effee112be",
+    "source": "xz/Presentation"
+  },
+  "prior/AnswerPresentation/JMTalkCover/JMSectionSlant.ttf": {
+    "size": 3475504,
+    "sha256": "60627d8be21c39f5a125cb2f973c18494f905bf07ffb3a18366865f85973b19b",
+    "source": "xz/Presentation"
+  },
+  "prior/AnswerPresentation/JMTalkCover/JMSectionSong.ttf": {
+    "size": 3514420,
+    "sha256": "84dfd0e16a35ad962abe599d21e161c1cc45fdd213bfcbcc6eb5eefab9131465",
+    "source": "xz/Presentation"
+  },
+  "prior/AnswerPresentation/JMTalkCover/JMTalkBrush.ttf": {
+    "size": 15948,
+    "sha256": "93430e34077d140777e216a90369f04c64d424995a1753059e29b89e1f13db1e",
+    "source": "local"
+  },
+  "prior/AnswerPresentation/JMTalkCover/JMTalkSong.ttf": {
+    "size": 3479776,
+    "sha256": "e440010f0714a73d9154ef7d577a47dba9795eb9d203741a8d3020a082b63411",
+    "source": "xz/Presentation"
+  },
+  "prior/AnswerPresentation/JiangChengXieSong-900W.ttf": {
+    "size": 13527664,
+    "sha256": "00d4ae9cbe68a8bcf6f2ae6ad57b60f27d98aa0549b1ab5f63d4c9fe1909674f",
+    "source": "xz/Presentation"
+  },
+  "prior/AnswerPresentation/Slidexiaxing-Regular.ttf": {
+    "size": 10095668,
+    "sha256": "9ebea3c608b444d979edec2de5d7dca6a3db40ac9c31fdf520fbe86a3ef914a7",
+    "source": "local"
+  },
+  "prior/AnswerPresentation/SourceHanSansCN-Bold.otf": {
+    "size": 8618488,
+    "sha256": "2938b2bda6dab76304c10fbc8c6665737d6132ed2c8764f6963e99d495998fe6",
+    "source": "xz/Presentation"
+  },
+  "prior/AnswerPresentation/SourceHanSerifCN-Heavy.otf": {
+    "size": 13528216,
+    "sha256": "f9d5be2a437281927676109e185d16646f5d73918ea301203f97296d06a3efd7",
+    "source": "xz/Presentation"
+  },
+  "prior/AnswerPresentation/SourceHanSerifCN-Light.otf": {
+    "size": 11081256,
+    "sha256": "9223f53fa7841395a2bc6719067670156885d1246b9398799c6c82121eab1ec5",
+    "source": "xz/Presentation"
+  },
+  "prior/fonts-arphic-ukai/ukai.ttc": {
+    "size": 17151049,
+    "sha256": "cfc758e69386a21bade8cb3b373fda20d7f2fac6e8904ced2ded98588b63e274",
+    "source": "xz/Arphic"
+  },
+  "prior/fonts-arphic-uming/uming.ttc": {
+    "size": 21053592,
+    "sha256": "fe952e55617275142d9cefd4d79eade4df446517b0478b2567d9bc7df49f70e2",
+    "source": "xz/Arphic"
+  },
+  "prior/fonts-lyx/cmex10.ttf": {
+    "size": 20688,
+    "sha256": "33bade33269163c77124a3375d3b4655bd0e767c313d2b919b7c87fbfcda8de4",
+    "source": "apt/fonts-lyx"
+  },
+  "prior/fonts-lyx/cmmi10.ttf": {
+    "size": 32044,
+    "sha256": "74d28f7093a6bcddf20b2347318975a70b802d74374c9d6d9b9152c8726a6151",
+    "source": "apt/fonts-lyx"
+  },
+  "prior/fonts-lyx/cmr10.ttf": {
+    "size": 26188,
+    "sha256": "ca1b90832e84c28e5754a0c7f769868f4d9411053ba96967d6256eabe826f710",
+    "source": "apt/fonts-lyx"
+  },
+  "prior/fonts-lyx/cmsy10.ttf": {
+    "size": 28484,
+    "sha256": "17c36f560cf8079ff1f860594cd35699d3015711e437324644ffeb6fb88c7683",
+    "source": "apt/fonts-lyx"
+  },
+  "prior/fonts-lyx/dsrom10.ttf": {
+    "size": 9944,
+    "sha256": "ddbd0356a84e95751099f6759ece600bff1ba1d78a2f2eca6ddbf142202baab4",
+    "source": "apt/fonts-lyx"
+  },
+  "prior/fonts-lyx/esint10.ttf": {
+    "size": 27700,
+    "sha256": "7e668188de14d973b7e8934e72b3d857efe48eecf52bce3a97d091854386a920",
+    "source": "apt/fonts-lyx"
+  },
+  "prior/fonts-lyx/eufm10.ttf": {
+    "size": 23476,
+    "sha256": "12b89677f7a7e2aa24e42379e24dac6f3506b591f3a267896dac1097c670fdfb",
+    "source": "apt/fonts-lyx"
+  },
+  "prior/fonts-lyx/msam10.ttf": {
+    "size": 26628,
+    "sha256": "e0a12d98ea4bef343c683593bfa0b11f18ca3f637d602c9445025b88112276c3",
+    "source": "apt/fonts-lyx"
+  },
+  "prior/fonts-lyx/msbm10.ttf": {
+    "size": 36468,
+    "sha256": "ade8a121a6bccffe0d897b906bbff97691395e07761ab012663942c16efc8767",
+    "source": "apt/fonts-lyx"
+  },
+  "prior/fonts-lyx/rsfs10.ttf": {
+    "size": 10932,
+    "sha256": "cfb634d9f3272ab29af98d1be99056b88d5666ef770bef4301927679938a6121",
+    "source": "apt/fonts-lyx"
+  },
+  "prior/fonts-lyx/stmary10.ttf": {
+    "size": 19172,
+    "sha256": "2aceae7a5f39728c72c06ae6e75038f3f6b0a1ae4f00785af4e48e36d41ea827",
+    "source": "apt/fonts-lyx"
+  },
+  "prior/fonts-lyx/wasy10.ttf": {
+    "size": 21292,
+    "sha256": "d708c830612408ccb87eb7876555f621aa91750c0347ddafefe09a8f477476e9",
+    "source": "apt/fonts-lyx"
+  },
+  "prior/fonts-noto-cjk-extra/NotoSansCJK-Black.ttc": {
+    "size": 19629516,
+    "sha256": "3cffb10242b4b7e6edd439ebf3bd7e392345525e093ea08149e0a0158a1b5151",
+    "source": "xz/NotoCJK"
+  },
+  "prior/fonts-noto-cjk-extra/NotoSansCJK-DemiLight.ttc": {
+    "size": 18245584,
+    "sha256": "73c01c7f28072016d44ca57893a7c3b2c4ca31d9662032c5b315164625f0dfe4",
+    "source": "xz/NotoCJK"
+  },
+  "prior/fonts-noto-cjk-extra/NotoSansCJK-Light.ttc": {
+    "size": 18160344,
+    "sha256": "872def437cf8b9c41bf1736da891e34a8c25b764c0c4a51418d3745570660f42",
+    "source": "xz/NotoCJK"
+  },
+  "prior/fonts-noto-cjk-extra/NotoSansCJK-Medium.ttc": {
+    "size": 18354360,
+    "sha256": "197d5e1e019faca33a4d55931c7d68b8056f3b97cb862049f5cb8de9efdfb8ce",
+    "source": "xz/NotoCJK"
+  },
+  "prior/fonts-noto-cjk-extra/NotoSansCJK-Thin.ttc": {
+    "size": 16727128,
+    "sha256": "6efb3dfee32c261d6be3c2b1f89928afc1d18328499cddda4b1833338e7054b7",
+    "source": "xz/NotoCJK"
+  },
+  "prior/fonts-noto-cjk-extra/NotoSerifCJK-Black.ttc": {
+    "size": 25871600,
+    "sha256": "f9ea56d72ca0f7fb6cbb550eb40b1002686f10fb9173bbca80210caa12e7b861",
+    "source": "xz/NotoCJK"
+  },
+  "prior/fonts-noto-cjk-extra/NotoSerifCJK-ExtraLight.ttc": {
+    "size": 23159764,
+    "sha256": "f40f667457544a3e9621234080c0ba40e9626d51d00f84441ca6b05b65f921ee",
+    "source": "xz/NotoCJK"
+  },
+  "prior/fonts-noto-cjk-extra/NotoSerifCJK-Light.ttc": {
+    "size": 26257536,
+    "sha256": "bba932b49cca42f41eb90ed699ec03832767cc1b743781ca070e2ac81263b0fb",
+    "source": "xz/NotoCJK"
+  },
+  "prior/fonts-noto-cjk-extra/NotoSerifCJK-Medium.ttc": {
+    "size": 26555992,
+    "sha256": "9a9bec9cdcbb187384748656fa8e63f3c29b30c84e20fb91ec0af944e2bc2a29",
+    "source": "xz/NotoCJK"
+  },
+  "prior/fonts-noto-cjk-extra/NotoSerifCJK-SemiBold.ttc": {
+    "size": 26472832,
+    "sha256": "b313b12c4ca6bffd67fced7ace2050bc70c9d6768327157636f8cef7d5aa2c8d",
+    "source": "xz/NotoCJK"
+  },
+  "prior/fonts-wqy-microhei/wqy-microhei.ttc": {
+    "size": 5177387,
+    "sha256": "2420e8078af796b19a3f6ef13de527a1a91c1e7171eea115926c614ced1009b3",
+    "source": "xz/Arphic"
+  },
+  "prior/wps-office/DejaVuMathTeXGyre.ttf": {
+    "size": 577708,
+    "sha256": "40da67c0b6b03076504fbda4bf3e7b4f20b35999c98063019a3392fe9b1294fe",
+    "source": "local"
+  },
+  "prior/wps-office/GWZT-EN.ttf": {
+    "size": 59432,
+    "sha256": "200f29a040a9a7073731986aa3cd05b1ce42f44bd855546b56708e06e2da89f1",
+    "source": "local"
+  },
+  "prior/wps-office/HTYYXSTJ.ttf": {
+    "size": 2626204,
+    "sha256": "f1bb4ccc45926772fb63559de53f1b8490efe3b708b2a8e1942b95aa40d99075",
+    "source": "local"
+  },
+  "prior/wps-office/HYZYB5.ttf": {
+    "size": 8570284,
+    "sha256": "2730a3f0f6b0a51bffcf2f9f35d97e27c1cacffbcf65e03377a93cde4b7ff7bc",
+    "source": "local"
+  }
+}

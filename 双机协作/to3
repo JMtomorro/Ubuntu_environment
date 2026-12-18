@@ -1,0 +1,343 @@
+#!/usr/bin/python3
+"""Manual clipboard exchange. The same program runs on the peer over SSH."""
+
+import argparse
+import hashlib
+import json
+import os
+import shlex
+import subprocess as sp
+import sys
+import tempfile
+from datetime import datetime
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+HOST = ""  # install-clip3.sh writes the local SSH alias into the installed copy.
+ON_PEER = sys.argv[:2] == ["-c", "--clip3-peer"]
+SSH = [
+    "ssh",
+    "-xT",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=6",
+    "-o",
+    "ServerAliveInterval=15",
+    "-o",
+    "ServerAliveCountMax=3",
+]
+URI = "text/uri-list"
+GNOME = "x-special/gnome-copied-files"
+FILE_TYPES = [GNOME, "x-special/nautilus-clipboard", URI]
+TEXT = "text/plain;charset=utf-8"
+PNG = "image/png"
+
+
+def peer(action, data=b""):
+    # Only fixed program code and a verb enter the command. All payloads use stdin.
+    program = Path(__file__).read_text(encoding="utf-8")
+    cmd = shlex.join(["/usr/bin/python3", "-IB", "-c", program, "--clip3-peer", action])
+    try:
+        proc = sp.run([*SSH, HOST, cmd], input=data, stdout=sp.PIPE, timeout=60, check=False)
+    except sp.TimeoutExpired:
+        raise RuntimeError("3 号台响应超时，请检查网络和桌面会话") from None
+    if proc.returncode:
+        raise RuntimeError(f"3 号台操作失败，退出码 {proc.returncode}")
+    return proc.stdout
+
+
+def desktop():
+    if ON_PEER:
+        env = sp.check_output(["systemctl", "--user", "show-environment"], text=True, timeout=4)
+        for line in env.splitlines():
+            name, _, value = line.partition("=")
+            if name in ("DISPLAY", "XAUTHORITY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR"):
+                os.environ[name] = value
+    if os.getenv("WAYLAND_DISPLAY"):
+        return "wayland"
+    if not os.getenv("DISPLAY", "").startswith(":"):
+        raise ValueError("找不到接收或发送端的桌面会话")
+    os.environ["GDK_BACKEND"] = "x11"
+    return "x11"
+
+
+def file_paths(raw):
+    paths = []
+    for line in raw.decode("utf-8").rstrip("\0").splitlines():
+        if line in ("copy", "cut", "") or line.startswith("#"):
+            continue
+        uri = urlsplit(line)
+        if uri.scheme.lower() != "file":
+            return None
+        if uri.netloc not in ("", "localhost") or uri.query or uri.fragment:
+            raise ValueError("仅支持本机文件，请先将网络文件保存到本地")
+        path = Path(unquote(uri.path, errors="strict"))
+        if not path.is_absolute() or ".." in path.parts or not path.name:
+            raise ValueError("文件路径无效")
+        if path.is_symlink() or not (path.is_file() or path.is_dir()):
+            raise ValueError(f"仅支持已有的普通文件和目录，不能直接传符号链接：{path}")
+        if path in (Path.home(), Path("/home")):
+            raise ValueError("请选择要发送的具体文件或子目录")
+        if str(path) not in paths:
+            paths.append(str(path))
+    if len({Path(p).name for p in paths}) != len(paths):
+        raise ValueError("选择了多个同名项目，请分开传输")
+    return paths or None
+
+
+def read_clip():
+    wayland = desktop() == "wayland"
+    if wayland:
+
+        def read(mime):
+            return sp.check_output(["wl-paste", "-n", "--type", mime], timeout=15)
+
+        types = sp.check_output(["wl-paste", "--list-types"], text=True, timeout=6).splitlines()
+    else:
+        import gi
+
+        gi.require_version("Gtk", "3.0")
+        gi.require_version("Gdk", "3.0")
+        from gi.repository import Gdk, Gtk
+
+        if not Gdk.Display.get_default():
+            raise ValueError("无法访问 X11 桌面")
+        clip = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+        ok, targets = clip.wait_for_targets()
+        types = [t.name() for t in targets] if ok else []
+
+        def read(mime):
+            result = clip.wait_for_contents(Gdk.Atom.intern(mime, False))
+            if result is None or not result.get_data():
+                raise ValueError("读取剪贴板失败，请重新复制")
+            return bytes(result.get_data())
+
+    for mime in FILE_TYPES:
+        if mime in types:
+            paths = file_paths(read(mime))
+            if paths:
+                return "files", json.dumps(paths).encode()
+    if PNG in types:
+        return PNG, read(PNG)
+    if any(t.startswith("image/") for t in types):
+        if wayland:
+            for mime in ("image/jpeg", "image/webp", "image/bmp", "image/gif", "image/tiff"):
+                if mime in types:
+                    return mime, read(mime)
+        else:
+            pixbuf = clip.wait_for_image()
+            if pixbuf:
+                return PNG, bytes(pixbuf.save_to_bufferv("png", [], [])[1])
+    if wayland:
+        data = read("text")
+    else:
+        data = (clip.wait_for_text() or "").encode()
+    return TEXT, data
+
+
+def x11_write(mime, data):
+    # An X11 clipboard needs an owner until something else is copied.
+    r, w = os.pipe()
+    pid = os.fork()
+    if pid:
+        os.close(w)
+        ok = os.read(r, 1)
+        os.close(r)
+        if not ok:
+            raise RuntimeError("无法写入 X11 剪贴板")
+        return
+    os.close(r)
+    os.setsid()
+    os.chdir("/")
+    with open(os.devnull, "r+b") as null:
+        for fd in (0, 1, 2):
+            os.dup2(null.fileno(), fd)
+    try:
+        import gi
+
+        gi.require_version("Gtk", "4.0")
+        gi.require_version("Gdk", "4.0")
+        from gi.repository import Gdk, GLib, Gtk
+
+        Gtk.init()
+        display = Gdk.Display.get_default()
+        clip = display.get_clipboard()
+        loop = GLib.MainLoop()
+        if mime == TEXT:
+            clip.set(data.decode("utf-8"))
+        else:
+            formats = [(mime, data)]
+            if mime == URI:
+                formats.append((GNOME, b"copy\n" + b"\n".join(data.splitlines())))
+            providers = [Gdk.ContentProvider.new_for_bytes(t, GLib.Bytes.new(b)) for t, b in formats]
+            provider = Gdk.ContentProvider.new_union(providers)
+            if not clip.set_content(provider):
+                os._exit(1)
+        display.sync()
+        if not clip.is_local():
+            os._exit(1)
+        clip.connect("changed", lambda c: None if c.is_local() else loop.quit())
+        os.write(w, b"1")
+        os.close(w)
+        loop.run()
+    finally:
+        os._exit(0)
+
+
+def write_clip(mime, data):
+    if not data:
+        raise ValueError("剪贴板为空，请重新复制")
+    if mime == TEXT:
+        data.decode("utf-8")
+        if b"\0" in data:
+            raise ValueError("仅支持不带空字符的文本")
+    elif mime != URI and not mime.startswith("image/"):
+        raise ValueError("未知剪贴板格式")
+    if desktop() == "wayland":
+        sp.run(["wl-copy", "--type", mime], input=data, stdout=sp.DEVNULL, check=True, timeout=10)
+    else:
+        x11_write(mime, data)
+
+
+def inbox(receiving_on_station):
+    return Path.home() / "Downloads" / ("来自笔记本" if receiving_on_station else "来自3号台")
+
+
+def reserve(on_station):
+    folder = inbox(on_station)
+    folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+    return Path(
+        tempfile.mkdtemp(prefix=".part-" + datetime.now().strftime("%Y%m%d-%H%M%S-"), dir=folder)
+    )
+
+
+def finish(stage, names, on_station):
+    if (
+        stage.parent != inbox(on_station)
+        or not stage.name.startswith(".part-")
+        or stage.is_symlink()
+        or not names
+        or set(names) != {p.name for p in stage.iterdir()}
+    ):
+        raise ValueError("接收清单不符，未更新剪贴板")
+    dest = stage.with_name(stage.name[len(".part-") :])
+    if os.path.lexists(dest):
+        raise FileExistsError("接收目录已存在，未覆盖")
+    stage.rename(dest)
+    uris = "".join((dest / n).as_uri() + "\r\n" for n in names)
+    try:
+        write_clip(URI, uris.encode())
+        return str(dest), True
+    except (ImportError, ValueError, OSError, RuntimeError, sp.SubprocessError):
+        return str(dest), False
+
+
+def transfer(paths, send):
+    names = [Path(p).name for p in paths]
+    if not names or any(
+        not Path(p).is_absolute() or not Path(p).name or ".." in Path(p).parts for p in paths
+    ):
+        raise ValueError("文件清单无效")
+    stage = Path(peer("reserve").decode()) if send else reserve(False)
+    sources = paths if send else [f"{HOST}:{p}" for p in paths]
+    dest = (f"{HOST}:" if send else "") + str(stage) + "/"
+    # Protected arguments preserve spaces, quotes and non-ASCII names across SSH.
+    args = [
+        "rsync",
+        "-rltp",
+        "--safe-links",
+        "--protect-args",
+        "--chmod=Du+rwx,Fu+rw,ugo-s",
+        "--human-readable",
+        "--info=progress2",
+        "-e",
+        shlex.join(SSH),
+        "--",
+        *sources,
+        dest,
+    ]
+    if sp.run(args, check=False).returncode:
+        raise RuntimeError(f"文件传输中断，未更新剪贴板。未完成的文件位于接收端 {stage}")
+    if send:
+        path, copied = json.loads(peer("finish", json.dumps([str(stage), names]).encode()))
+    else:
+        path, copied = finish(stage, names, False)
+    print(f"已传输 {len(paths)} 个项目到{'3 号台' if send else '笔记本'} {path}")
+    print(
+        "可在接收端文件管理器按 Ctrl+V 粘贴。"
+        if copied
+        else "文件已保存，剪贴板不可用，请直接打开上述目录。"
+    )
+
+
+def serve(action):
+    if action == "read":
+        mime, data = read_clip()
+        sys.stdout.buffer.write(mime.encode() + b"\n" + data)
+    elif action == "write":
+        mime = sys.stdin.buffer.readline().strip().decode()
+        data = sys.stdin.buffer.read()
+        write_clip(mime, data)
+        sys.stdout.buffer.write(hashlib.sha256(data).hexdigest().encode())
+    elif action == "reserve":
+        sys.stdout.buffer.write(str(reserve(True)).encode())
+    elif action == "finish":
+        stage, names = json.load(sys.stdin)
+        print(json.dumps(finish(Path(stage), names, True)))
+    else:
+        raise ValueError("未知操作")
+
+
+def main():
+    direction = Path(sys.argv[0]).name
+    if direction not in ("to3", "from3"):
+        raise ValueError("请使用 to3 或 from3")
+    send = direction == "to3"
+    parser = argparse.ArgumentParser(
+        description=("笔记本 → 3 号台" if send else "3 号台 → 笔记本")
+        + "。自动识别剪贴板文字、图片和文件管理器复制的文件或目录。文件保存在接收端 "
+        + ("~/Downloads/来自笔记本/" if send else "~/Downloads/来自3号台/")
+        + " 下的独立目录。仅复制，不执行。目录内指向外部的符号链接会跳过。"
+    )
+    if send:
+        parser.add_argument("--exact", action="store_true", help="保留文本末尾换行")
+        parser.add_argument("--stdin", action="store_true", help="从标准输入读取文本")
+    args = parser.parse_args()
+    if not HOST:
+        parser.error("请先用 install-clip3.sh 指定 SSH 别名，再运行安装后的命令")
+    if send:
+        mime, data = (TEXT, sys.stdin.buffer.read()) if args.stdin else read_clip()
+    else:
+        header, _, data = peer("read").partition(b"\n")
+        mime = header.decode()
+    if mime == "files":
+        transfer(json.loads(data), send)
+        return
+    if send and mime == TEXT and not args.exact:
+        data = data.rstrip(b"\r\n")
+    if not data:
+        raise ValueError("请先复制文字、图片、文件或文件夹")
+    if send:
+        ack = peer("write", mime.encode() + b"\n" + data)
+        if ack != hashlib.sha256(data).hexdigest().encode():
+            raise RuntimeError("接收端未确认剪贴板内容")
+    else:
+        write_clip(mime, data)
+    target = "3 号台" if send else "笔记本"
+    if mime == TEXT:
+        print(f"已将 {len(data.decode())} 个字符复制到{target}剪贴板。终端粘贴用 Ctrl+Shift+V。")
+    else:
+        print(f"已将图片复制到{target}剪贴板，可按 Ctrl+V 粘贴。")
+
+
+if __name__ == "__main__":
+    try:
+        if ON_PEER:
+            serve(sys.argv[2])
+        else:
+            main()
+    except (ImportError, ValueError, OSError, RuntimeError, sp.SubprocessError) as exc:
+        sys.exit(f"未完成。{exc}")

@@ -18,6 +18,8 @@ root = Path(__file__).resolve().parent
 archives = root / '字体包'
 data = Path(os.getenv('XDG_DATA_HOME') or Path.home()/'.local/share') / 'fonts'
 conf = Path(os.getenv('XDG_CONFIG_HOME') or Path.home()/'.config') / 'fontconfig/conf.d/65-officecommon-v1.conf'
+configs = {'@config': conf, '@awards-config': conf.with_name('78-hust-awards.conf')}
+awards_parts = []
 receipt = conf.parent / 'officecommon-v1.receipt.json'
 manifest = json.loads((root / 'files.json').read_text())
 aptos_url = 'https://download.microsoft.com/download/8/6/0/860a94fa-7feb-44ef-ac79-c072d9113d69/Microsoft%20Aptos%20Fonts.zip'
@@ -39,11 +41,13 @@ def safe_name(name):
     return p
 
 def dest(name):
-    if name == '@config':
-        return conf
+    if name in configs:
+        return configs[name]
     p = safe_name(name)
     if p.suffix.lower() not in ('.ttf', '.otf', '.ttc'):
         stop('字体扩展名异常')
+    if name.startswith('HUST-Awards/'):
+        return data/p
     if name.startswith('prior/'):
         return data/'OfficePrior-v1'/p.relative_to('prior')
     return data/'OfficeCommon-v1'/p
@@ -60,6 +64,8 @@ def available():
 
 def needs(name):
     src = manifest[name]['source']
+    if src == 'awards':
+        return bool(args.awards_key)
     if src == 'core':
         return args.accept_core
     if src == 'aptos':
@@ -110,6 +116,35 @@ def open_aptos():
         stop('Aptos 原包版本不同，请核对微软发布的版本')
     return zipfile.ZipFile(io.BytesIO(buf))
 
+def restore_awards(names, temp, save):
+    """Decrypt in a private temporary directory. Only import verified fonts."""
+    if not args.awards_key.is_file() or not args.awards_key.stat().st_size:
+        stop('请用 --awards-key 指定备份时保存的密钥文件')
+    if not shutil.which('gpg'):
+        stop('恢复加密字体需要安装 gpg')
+    home = temp/'gnupg'
+    home.mkdir(mode=0o700)
+    archive = temp/'awards.tar.xz'
+    with tempfile.TemporaryFile() as encrypted:
+        for part in awards_parts:
+            with part.open('rb') as f:
+                shutil.copyfileobj(f, encrypted)
+        encrypted.seek(0)
+        result = sp.run([
+            'gpg', '--no-options', '--homedir', str(home), '--batch', '--no-tty',
+            '--no-symkey-cache', '--pinentry-mode', 'loopback',
+            '--passphrase-file', str(args.awards_key.resolve()), '--output', str(archive),
+            '--decrypt'
+        ], stdin=encrypted, stderr=sp.PIPE)
+        if result.returncode:
+            stop('表彰大会字体解密失败，请检查密钥和分卷完整性。未写入任何字体。')
+    with tarfile.open(archive, 'r|xz') as tar:
+        for item in tar:
+            if item.name in names:
+                if not item.isfile() or item.size != manifest[item.name]['size']:
+                    stop('字体大小或类型异常 ' + item.name)
+                save(item.name, tar.extractfile(item).read())
+
 def fetch(todo, temp):
     wanted = {manifest[n]['source'] for n in todo}
     def save(n, b):
@@ -129,7 +164,9 @@ def fetch(todo, temp):
         unpack = None
     for src in sorted(wanted):
         names = {n for n in todo if manifest[n]['source']==src}
-        if src.startswith('xz/'):
+        if src == 'awards':
+            restore_awards(names, temp, save)
+        elif src.startswith('xz/'):
             parts = sorted(archives.glob(src[3:]+'.tar.xz.*'))
             with tempfile.TemporaryFile() as stream:
                 for part in parts:
@@ -173,11 +210,16 @@ def show():
         elif needs(n):
             missing.append(n)
     print('本机匹配清单',count,'/',len(manifest),'，本次所选缺少',len(missing))
-    for fam in ['宋体','仿宋','楷体','黑体','微软雅黑','等线','Calibri','Cambria','Arial','Times New Roman','Aptos','Aptos Display','Wingdings']:
+    families = ['宋体','仿宋','楷体','黑体','微软雅黑','等线','Calibri','Cambria','Arial','Times New Roman','Aptos','Aptos Display','Wingdings']
+    if args.awards_key:
+        families.extend(['华文中宋','方正小标宋简体','优设标题黑','演示创黑FLY Heavy','汉仪尚巍手书W',
+                         '汉仪颜楷简','汉仪书魂体简','演示镇魂行楷','演示流云楷','禹卫书法行书简体'])
+    for fam in families:
         f = sp.check_output(['fc-match','-f','%{file}',fam],text=True)
         print(fam,'→',Path(f).name)
-    if not conf.is_file() or checksum(conf)!=checksum(root/conf.name):
-        missing.append(conf.name)
+    for f in selected_configs.values():
+        if not f.is_file() or checksum(f)!=checksum(root/f.name):
+            missing.append(f.name)
     if missing:
         stop('需要检查 '+', '.join(missing))
 
@@ -186,7 +228,11 @@ def main():
         stop('请以日常用户身份运行，无需 sudo')
     for row in (root/'SHA256SUMS').read_text().splitlines():
         h,n = row.split('  ',1)
-        if checksum(root/safe_name(n))!=h:
+        if n.startswith('字体包/HUST-Awards.tar.xz.gpg.'):
+            if not args.awards_key or args.action != 'install':
+                continue
+            awards_parts.append(root/safe_name(n))
+        if not (root/safe_name(n)).is_file() or checksum(root/safe_name(n))!=h:
             stop('仓库校验失败 '+n)
     if args.action=='verify':
         return show()
@@ -198,7 +244,7 @@ def main():
             print('没有由本脚本写入的文件，保留原有安装。')
             return
         for n,h in list(owned.items()):
-            if n!='@config' and n not in manifest:
+            if n not in configs and n not in manifest:
                 stop('安装记录异常')
             f = dest(n)
             if f.is_file() and not f.is_symlink() and checksum(f)==h:
@@ -220,14 +266,16 @@ def main():
         if f.exists() or (n.startswith('prior/') and v['sha256'] in prior):
             continue
         todo.append(n)
-    if conf.is_symlink() or (conf.exists() and checksum(conf)!=checksum(root/conf.name)):
-        stop('请先检查本地的不同版本配置 '+str(conf))
+    for f in selected_configs.values():
+        if f.is_symlink() or (f.exists() and checksum(f)!=checksum(root/f.name)):
+            stop('请先检查本地的不同版本配置 '+str(f))
     with tempfile.TemporaryDirectory() as temp:
         temp = Path(temp)
         fetch(todo,temp)
         pairs = [(n,temp/'stage'/n) for n in todo]
-        if not conf.exists():
-            pairs.append(('@config',root/conf.name))
+        for key,f in selected_configs.items():
+            if not f.exists():
+                pairs.append((key,root/f.name))
         created = []
         try:
             for n,src in pairs:
@@ -260,5 +308,7 @@ if __name__=='__main__':
     parser.add_argument('--accept-aptos',action='store_true',help='已阅读并接受 Aptos 许可，从微软获取')
     parser.add_argument('--aptos-zip',type=Path,help='可选的微软原始 Aptos 压缩包路径')
     parser.add_argument('--local',type=Path,help='个人此前加装备份目录，仅限有权使用的字体')
+    parser.add_argument('--awards-key',type=Path,metavar='FILE',help='使用单独保管的密钥恢复表彰大会 25 个演示字体文件及中文匹配配置')
     args=parser.parse_args()
+    selected_configs = configs if args.awards_key else {'@config': conf}
     main()

@@ -1,0 +1,9 @@
+# 私人恢复材料只留在仓库外
+*恢复密钥*
+*.key
+*.tar.xz.gpg
+/HUST-Awards/
+/字体包/HUST-Awards/
+/字体文件/
+/常用办公字体包/
+__pycache__/

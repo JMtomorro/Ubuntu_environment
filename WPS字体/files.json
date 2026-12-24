@@ -1468,5 +1468,130 @@
     "size": 8570284,
     "sha256": "2730a3f0f6b0a51bffcf2f9f35d97e27c1cacffbcf65e03377a93cde4b7ff7bc",
     "source": "local"
+  },
+  "HUST-Awards/Deng.ttf": {
+    "size": 16324168,
+    "sha256": "e051009b42b454352a90ae0c9b8adb58bbdbcd168768750b35bc3357510de141",
+    "source": "awards"
+  },
+  "HUST-Awards/Dengb.ttf": {
+    "size": 16450596,
+    "sha256": "236df24be867e527bdf810d00eb5c38f18244e776238a9f5ca937363267a9169",
+    "source": "awards"
+  },
+  "HUST-Awards/Dengl.ttf": {
+    "size": 15437648,
+    "sha256": "3ae7cf364a29b9da69eff7333decb88e577c262c5847df2510e37695e25a8395",
+    "source": "awards"
+  },
+  "HUST-Awards/FZXBSJW.TTF": {
+    "size": 4284892,
+    "sha256": "da8112c147eb8839666fdbec9522d282eff972cf5ac6a03f14fffe0454bb0b4e",
+    "source": "awards"
+  },
+  "HUST-Awards/HYShangWeiShouShuW.ttf": {
+    "size": 94108,
+    "sha256": "b563789c784f0269522c8bac8e2b501bc0b70f07c6466dd0531479b55eb88db4",
+    "source": "awards"
+  },
+  "HUST-Awards/HYYanKaiJ.ttf": {
+    "size": 154320,
+    "sha256": "4de7d333a0d5df9ed63e46075ec2b4c7de35b7772c311f278cf6bf4a612865ed",
+    "source": "awards"
+  },
+  "HUST-Awards/HYh3gj.ttf": {
+    "size": 52596,
+    "sha256": "e6c43f650eafac4ea33fe042c93cbda53a94d1b29797fd7a593c358df23f8eca",
+    "source": "awards"
+  },
+  "HUST-Awards/STZHONGS.TTF": {
+    "size": 12135284,
+    "sha256": "e822a3f2859a6cc982f04c6ad1eabc18371ce26d6874b710188a30c35dced0f1",
+    "source": "awards"
+  },
+  "HUST-Awards/SlideTownsoul.ttf": {
+    "size": 47288,
+    "sha256": "d932fe2b0866b7ad4a077de9d21b11a1ba97db46c4c74534c8bd903e49b0ed8c",
+    "source": "awards"
+  },
+  "HUST-Awards/SlidefontCH-Heavy.ttf": {
+    "size": 1858012,
+    "sha256": "a00f4db7bf58514b5c1fa82824dedbf6d3324256427489a8573aacbeccbe8ead",
+    "source": "awards"
+  },
+  "HUST-Awards/Slidefontliuyun.ttf": {
+    "size": 13319356,
+    "sha256": "0368c7adc89e7c95232a5b290749bf89580a2ee86db80db4024c466a2b31b380",
+    "source": "awards"
+  },
+  "HUST-Awards/YouSheBiaoTiHei.ttf": {
+    "size": 1410420,
+    "sha256": "9818060f5c09a597efe5cddd3d341edc6b4f5176b42f00f8754797de85922460",
+    "source": "awards"
+  },
+  "HUST-Awards/calibri.ttf": {
+    "size": 1650632,
+    "sha256": "57e93ff143572bcc092c1f56202d43ddc07bb119aa104c6d7af163470fb551f6",
+    "source": "awards"
+  },
+  "HUST-Awards/calibrib.ttf": {
+    "size": 1615616,
+    "sha256": "0a8296747536ead27d5f48f67e911cc3b207742b3f704e66995251d12fd422e5",
+    "source": "awards"
+  },
+  "HUST-Awards/calibrii.ttf": {
+    "size": 1202512,
+    "sha256": "7f150e9eabe5db3e1b0f9469dca5c96176bc2fbb306dc9d48b7029dc69c52763",
+    "source": "awards"
+  },
+  "HUST-Awards/calibril.ttf": {
+    "size": 1441448,
+    "sha256": "2db491080305b349588b9851fb6fe960eee04cd7c1097784a987287d782f0a54",
+    "source": "awards"
+  },
+  "HUST-Awards/calibrili.ttf": {
+    "size": 1065868,
+    "sha256": "64ca9b15ca79927c3c4c69094bb41f78e5f0d79e9501d9d381a8794b220eead1",
+    "source": "awards"
+  },
+  "HUST-Awards/calibriz.ttf": {
+    "size": 1163904,
+    "sha256": "760539bfedbe24e7853ca8a621d9cb1f3de52036c116e81aae36b33c4ab60a7c",
+    "source": "awards"
+  },
+  "HUST-Awards/msyh.ttc": {
+    "size": 19704352,
+    "sha256": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f",
+    "source": "awards"
+  },
+  "HUST-Awards/msyhbd.ttc": {
+    "size": 16883552,
+    "sha256": "4508821b3dffe01f0ef5e5326a3e60df705a44633858811f67b6982dce3f6ee6",
+    "source": "awards"
+  },
+  "HUST-Awards/msyhl.ttc": {
+    "size": 12189612,
+    "sha256": "7e9bdf90bb5d3fe1b5975fc8ae31944b8fa674122261f92c28d4ec0b9c482fa1",
+    "source": "awards"
+  },
+  "HUST-Awards/simhei.ttf": {
+    "size": 9745792,
+    "sha256": "9b1959db3b3abeb7efdaec26edf7dfe871a6039de8d614af7248575207be629e",
+    "source": "awards"
+  },
+  "HUST-Awards/simkai.ttf": {
+    "size": 11779732,
+    "sha256": "95b3e69321f4e55f6ecf36b29d1e31a0c1205acfde0117df6472a17494c3cbd2",
+    "source": "awards"
+  },
+  "HUST-Awards/simsun.ttc": {
+    "size": 18316748,
+    "sha256": "1526ac24375f51f6eb73bc2d3f8072dbe4a80a3a65217677c9d9a84f67dab2ab",
+    "source": "awards"
+  },
+  "HUST-Awards/yuweij.ttf": {
+    "size": 7308360,
+    "sha256": "60dbf0f4f690ece00701c85d5ef8e5b3dbb3e28010177481081dee4565163d10",
+    "source": "awards"
   }
 }

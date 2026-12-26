@@ -1,0 +1,55 @@
+#!/bin/bash
+set -eu
+cd "$HOME/.config/clipwin"
+mapfile -t peer < target
+target=${peer[0]}
+user=${peer[1]}
+computer=${peer[2]}
+ssh=(/usr/bin/ssh -F /dev/null -T -x -a
+     -o "UserKnownHostsFile=$PWD/known_hosts" -o GlobalKnownHostsFile=/dev/null
+     -o HostKeyAlgorithms=ssh-ed25519 -o StrictHostKeyChecking=yes
+     -o ClearAllForwardings=yes -o IdentitiesOnly=yes -o IdentityAgent=none
+     -o ConnectTimeout=6 -o ServerAliveInterval=10 -o ServerAliveCountMax=2
+     -l "$user")
+key=(-o BatchMode=yes -o PreferredAuthentications=publickey -i "$PWD/id_ed25519")
+if [[ $1 == --verify ]]; then
+    exec "${ssh[@]}" "${key[@]}" -S none "$target" "$2"
+fi
+if [[ -f auto && "$1" != --close-bootstrap ]]; then
+    # A multiplexed Win32-OpenSSH session can repeat the first forced command.
+    # Use a fresh authenticated channel for each data request.
+    if [[ "$1" == --run ]]; then
+        exec "${ssh[@]}" "${key[@]}" -S none "$target" "$2"
+    fi
+    ssh+=("${key[@]}" -S "$PWD/auto-control")
+    case "$1" in
+        --maintain) exec "${ssh[@]}" -nMN -o ControlPersist=no "$target" ;;
+        --connect)
+            systemctl --user start clipwin.service
+            for ((i=0;i<24;i++)); do
+                if "${ssh[@]}" -O check "$target" >/dev/null 2>&1; then exit 0; fi
+                sleep 0.25
+            done
+            exit 77 ;;
+        --disconnect) exec systemctl --user stop clipwin.service ;;
+        --status) exec "${ssh[@]}" -O check "$target" ;;
+        *) exit 2 ;;
+    esac
+fi
+ssh+=(-o IdentityFile=none -S "$PWD/control")
+case "$1" in
+    --connect)
+        if "${ssh[@]}" -O check "$target" >/dev/null 2>&1; then
+            echo 'Windows SSH 已连接。'
+            exit 0
+        fi
+        printf '请输入 %s 上 %s 的 Windows 登录密码，输入时不显示。\n' "$computer" "$user"
+        "${ssh[@]}" -o NumberOfPasswordPrompts=1 -o PreferredAuthentications=password -o ControlPersist=2h -M "$target" hostname
+        "${ssh[@]}" -O check "$target" ;;
+    --disconnect|--close-bootstrap) exec "${ssh[@]}" -O exit "$target" ;;
+    --status) exec "${ssh[@]}" -O check "$target" ;;
+    --run)
+        "${ssh[@]}" -O check "$target" >/dev/null 2>&1 || exit 77
+        exec "${ssh[@]}" -o BatchMode=yes -o PasswordAuthentication=no "$target" "$2" ;;
+    *) exit 2 ;;
+esac

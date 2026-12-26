@@ -1,0 +1,17 @@
+[Unit]
+Description=Windows clipboard SSH connection (no clipboard polling)
+After=network.target
+StartLimitIntervalSec=0
+ConditionPathExists=%h/.config/clipwin/auto
+
+[Service]
+Type=simple
+ExecStart=%h/.local/share/clipwin/session --maintain
+Restart=always
+RestartSec=10
+TimeoutStopSec=8
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,11 @@
+#!/bin/bash
+# Keep only the last invocation timestamp and exit code, never its contents.
+set -u
+umask 077
+status="$HOME/.config/clipwin/last-key"
+if [[ ${1:-} == phone ]]; then status="$HOME/.config/clipwin/last-phone-key"; fi
+printf '%s start\n' "$(date -Is)" > "$status"
+"$HOME/.local/bin/fromwin" --notify
+rc=$?
+printf '%s exit=%s\n' "$(date -Is)" "$rc" > "$status"
+exit "$rc"

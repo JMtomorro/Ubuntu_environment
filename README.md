@@ -4,6 +4,7 @@ Ubuntu 桌面环境的可复用配置。
 
 | 想做什么 | 从这里开始 |
 | --- | --- |
+| 在 Ubuntu 用 `towin` 发给 Windows，单按 F11 取回文字、图片和文件 | [双向剪贴板与自动重连](双机协作/Windows/README.md) · [安装脚本](双机协作/Windows/install.py) |
 | 用 `to3`、`from3` 双向传文字、图片、文件和文件夹 | [安装与用法](双机协作/README.md#双向传文字图片和文件) · [安装脚本](双机协作/install-clip3.sh) |
 | 在工作站截图，回到笔记本按 F10 取图、Ctrl+V 粘贴 | [两台 Ubuntu 之间传截图](双机协作/README.md) · [取图脚本](双机协作/shot.py) |
 | 换机恢复常用软件，选择 FlClash、输入法和在线翻译工具 | [常用软件清单](常用软件.md) |

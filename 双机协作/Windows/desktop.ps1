@@ -27,11 +27,17 @@ try {
         try {
             $buf = [byte[]]::new(1MB)
             $left = $size
+            # Send byte counts only. Stdout is reserved for the final JSON receipt.
+            $tick = [Diagnostics.Stopwatch]::StartNew()
             while ($left -gt 0) {
                 $got = $source.Read($buf,0,[int][Math]::Min([long]$buf.Length,$left))
                 if ($got -le 0) { throw 'CW_STREAM' }
                 $sink.Write($buf,0,$got)
                 $left -= $got
+                if ($left -eq 0 -or $tick.ElapsedMilliseconds -ge 250) {
+                    [Console]::Error.WriteLine('CW_RX ' + ($size - $left))
+                    $tick.Restart()
+                }
             }
         } finally { $sink.Dispose() }
         if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ine $digest) { throw 'CW_STREAM' }

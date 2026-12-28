@@ -22,12 +22,16 @@ HERE = Path(__file__).resolve().parent
 def upload(body):
     # Send fixed installer code and configuration, never a private key.
     prelude = """$ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue';
-    $stream=[Console]::OpenStandardInput();$buf=[byte[]]::new(LENGTH);$offset=0;
+    $stream=Open-ClipWinInput;$buf=[byte[]]::new(LENGTH);$offset=0;
     while ($offset -lt $buf.Length){
         $n=$stream.Read($buf,$offset,($buf.Length-$offset));if($n -le 0){exit 2};$offset+=$n
     };$job=[Text.Encoding]::UTF8.GetString($buf)|ConvertFrom-Json;
     & ([ScriptBlock]::Create($job.program)) $job.config"""
-    ps = prelude.replace("LENGTH", str(len(body)))
+    ps = (
+        (HERE / "stdin.ps1").read_text()
+        + "\n"
+        + prelude.replace("LENGTH", str(len(body)))
+    )
     cmd = (
         "powershell.exe -NoLogo -NoProfile -NonInteractive -EncodedCommand "
         + base64.b64encode(ps.encode("utf-16le")).decode()
@@ -97,7 +101,9 @@ def main():
         pub = " ".join(public.read_text().split()[:2])
         tag = hashlib.sha256(pub.encode()).hexdigest()[:16]
         desktop = (APP / "desktop.ps1").read_text()
-        files = {"bridge.ps1": (HERE / "bridge.ps1").read_text()}
+        files = {
+            name: (HERE / name).read_text() for name in ("bridge.ps1", "stdin.ps1")
+        }
         for name, worker in (("pull", "receive"), ("push", "send")):
             files[name + ".ps1"] = desktop.replace(
                 "# WORKER", (APP / (worker + ".ps1")).read_text()

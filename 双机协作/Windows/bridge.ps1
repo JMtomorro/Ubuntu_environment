@@ -19,9 +19,14 @@ $digest = $Matches[3]
 if ($mode -in @('write','testwrite')) {
     if ($size -lt 1 -or $size -gt (2GB + 32MB) -or $digest.Length -ne 64) { exit 2 }
     $file = 'push.ps1'
+    . (Join-Path $PSScriptRoot 'stdin.ps1')
+    $source = Open-ClipWinInput
 } else {
     if ($size -ne 0 -or $digest -ne '-') { exit 2 }
     $file = 'pull.ps1'
+    $source = [IO.Stream]::Null
 }
-& (Join-Path $PSScriptRoot $file) $mode $rule.computer ([Console]::OpenStandardInput()) $size $digest
+try {
+    & (Join-Path $PSScriptRoot $file) $mode $rule.computer $source $size $digest
+} finally { $source.Dispose() }
 exit $LASTEXITCODE

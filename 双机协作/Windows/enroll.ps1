@@ -35,7 +35,7 @@ try {
     $null = New-Item -ItemType Directory -Path $folder
     $created = $true
     Lock-Item $folder $true
-    foreach ($name in @('pull.ps1','push.ps1','bridge.ps1')) {
+    foreach ($name in @('pull.ps1','push.ps1','bridge.ps1','stdin.ps1')) {
         [IO.File]::WriteAllBytes((Join-Path $folder $name),[Convert]::FromBase64String($config.files.$name))
     }
     $rule = @{ip=$ip;sid=$account.User.Value;computer=$env:COMPUTERNAME} | ConvertTo-Json -Compress

@@ -18,6 +18,7 @@ APP = HOME / ".local/share/clipwin"
 BIN = HOME / ".local/bin"
 CONF = HOME / ".config/clipwin"
 SOURCES = (
+    "stdin.ps1",
     "desktop.ps1",
     "receive.ps1",
     "send.ps1",

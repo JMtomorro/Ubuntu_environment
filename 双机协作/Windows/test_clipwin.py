@@ -2,8 +2,10 @@
 
 import hashlib
 import io
+import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -52,6 +54,87 @@ class ClipboardTest(unittest.TestCase):
         self.assertEqual(outbound.text_data(b"a\nb\r\n", False), b"a\r\nb")
         with self.assertRaises(ValueError):
             outbound.text_data(b"x\0y", True)
+
+    def test_progress_and_ack_are_distinct(self):
+        output = io.StringIO()
+        progress = clipwin.Progress(100, output)
+        progress.update(40)
+        progress.update(100)
+        progress.finish()
+        self.assertIn("40%", output.getvalue())
+        self.assertIn("等待 Windows 确认", output.getvalue())
+        self.assertNotIn("已发送", output.getvalue())
+        self.assertNotIn("\033", output.getvalue())
+
+    def test_only_complete_windows_progress_counts(self):
+        raw = b"unrelated\nCW_RX 100\r\nCW_RX 8888\r\nCW_RX 105"
+        self.assertEqual(clipwin.received_bytes(raw, 200), 100)
+        self.assertEqual(clipwin.received_bytes(raw + b"\n", 200), 105)
+        self.assertEqual(clipwin.received_bytes(b"noise CW_RX 106\n", 200), 0)
+
+    def test_local_upload_pump(self):
+        data = bytes(range(256)) * 9000
+        command = [
+            sys.executable,
+            "-c",
+            "import sys; sys.stdout.buffer.write(sys.stdin.buffer.read())",
+        ]
+        with (
+            patch.object(clipwin, "STATE", self.folder),
+            redirect_stderr(io.StringIO()),
+            tempfile.TemporaryFile() as request,
+            tempfile.TemporaryFile() as target,
+        ):
+            request.write(data)
+            request.seek(0)
+            result = clipwin.upload(command, request, target, 10, len(data))
+            self.assertEqual(result.returncode, 0)
+            target.seek(0)
+            self.assertEqual(target.read(), data)
+
+    def test_stall(self):
+        with (
+            patch.object(clipwin, "STATE", self.folder),
+            redirect_stderr(io.StringIO()),
+            tempfile.TemporaryFile() as request,
+            tempfile.TemporaryFile() as target,
+        ):
+            request.write(b"test")
+            request.seek(0)
+            with self.assertRaisesRegex(clipwin.Failure, "无进展"):
+                clipwin.upload(
+                    [sys.executable, "-c", "import time;time.sleep(10)"],
+                    request,
+                    target,
+                    0.01,
+                    4,
+                )
+
+    def test_send_notifies_only_after_verified_ack(self):
+        def respond(action, ack, *args):
+            ack.write(reply)
+            ack.seek(0)
+
+        with (
+            patch.object(clipwin, "STATE", self.folder),
+            patch.object(clipwin, "transfer", respond),
+            patch.object(clipwin, "notify") as notify,
+            redirect_stderr(io.StringIO()),
+            redirect_stdout(io.StringIO()) as output,
+        ):
+            for reply in (
+                b"",
+                b'{"published":false,"kind":"files","count":1}',
+                b'{"published":true,"kind":"text","count":1}',
+            ):
+                with self.assertRaises(clipwin.Failure):
+                    clipwin.send("files", [self.folder])
+                notify.assert_not_called()
+            reply = b'{"published":true,"kind":"files","count":1,"directory":"folder"}'
+            clipwin.send("files", [self.folder])
+            notify.assert_called_once()
+            self.assertIn("已发送 1 项", output.getvalue())
+            self.assertIn("folder", output.getvalue())
 
     @patch.dict("os.environ", {"WAYLAND_DISPLAY": "stub"})
     def test_file_selection_precedes_plain_text(self):

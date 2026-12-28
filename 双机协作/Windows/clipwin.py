@@ -14,6 +14,7 @@ import stat
 import subprocess as sp
 import sys
 import tempfile
+import time
 from datetime import datetime
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
@@ -51,13 +52,13 @@ class Failure(Exception):
     pass
 
 
-def notify(title, body):
+def notify(title, body, *, sending=False):
     try:
         sp.run(
             [
                 "/usr/bin/notify-send",
                 "-a",
-                "Windows F11",
+                "towin" if sending else "Windows F11",
                 "-i",
                 "edit-paste",
                 "-t",
@@ -72,6 +73,58 @@ def notify(title, body):
         )
     except (OSError, sp.TimeoutExpired):
         pass
+
+
+def byte_size(n):
+    for suffix in ("B", "KiB", "MiB", "GiB"):
+        if n < 1024 or suffix == "GiB":
+            return f"{n:.2f} {suffix}" if suffix != "B" else f"{int(n)} B"
+        n /= 1024
+
+
+class Progress:
+    """Show transport progress separately from a validated Windows reply."""
+
+    def __init__(self, size, stream):
+        self.size = size
+        self.stream = stream
+        self.tty = stream.isatty()
+        self.started = time.monotonic()
+        self.last = 0
+        self.phase = None
+        self.waiting = None
+
+    def update(self, sent):
+        now = time.monotonic()
+        done = sent >= self.size
+        if done and self.waiting is None:
+            self.waiting = now
+        phase = "wait" if done else "send"
+        if phase == self.phase and now - self.last < (0.3 if self.tty else 5):
+            return
+        self.phase, self.last = phase, now
+        if done:
+            line = (
+                f"[{'█' * 16}] 已接收 {byte_size(self.size)}，"
+                f"等待 Windows 确认… {now - self.waiting:.0f}s"
+            )
+        else:
+            fraction = sent / self.size
+            blocks = int(16 * fraction)
+            bar = "█" * blocks + "░" * (16 - blocks)
+            rate = sent / max(0.1, now - self.started)
+            line = (
+                f"Windows 接收 [{bar}] {int(100 * fraction):3d}% "
+                f"{byte_size(sent)} / {byte_size(self.size)} · {byte_size(rate)}/s"
+            )
+        if self.tty:
+            print("\r\033[K" + line, end="", file=self.stream, flush=True)
+        else:
+            print(line, file=self.stream, flush=True)
+
+    def finish(self):
+        if self.tty:
+            print("\r\033[K", end="", file=self.stream, flush=True)
 
 
 def connected():
@@ -114,6 +167,63 @@ def ensure_login(hotkey):
         raise Failure("SSH 尚未连接，请在本机终端运行 ~/.local/bin/fromwin --connect。")
 
 
+def received_bytes(tail, size):
+    """Ignore unrelated diagnostics, partial lines, and impossible counts."""
+    return max(
+        (
+            int(n)
+            for n in re.findall(rb"(?m)^CW_RX ([0-9]{1,10})\r?\n", tail)
+            if int(n) <= size
+        ),
+        default=0,
+    )
+
+
+def upload(command, request, target, timeout, size):
+    progress = Progress(size, sys.stderr)
+    progress.update(0)
+    # Keep stderr draining even if SSH emits a lot of diagnostics. Only the
+    # final bounded diagnostics are checked against the known error codes.
+    with (
+        tempfile.TemporaryFile(dir=STATE) as errors,
+        sp.Popen(command, stdin=request, stdout=target, stderr=errors) as process,
+    ):
+        try:
+            last_pos, received, last_move = 0, 0, time.monotonic()
+            reply_timeout = min(330, 60 + size // 1048576)
+            while process.poll() is None:
+                try:
+                    process.wait(timeout=0.35)
+                except sp.TimeoutExpired:
+                    pass
+                pos = os.lseek(request.fileno(), 0, os.SEEK_CUR)
+                tail = os.pread(errors.fileno(), 8192, max(0, errors.tell() - 8192))
+                current = max(received, received_bytes(tail, size))
+                progress.update(current)
+                now = time.monotonic()
+                if pos != last_pos or current != received:
+                    last_pos, received, last_move = pos, current, now
+                if process.returncode is not None:
+                    break
+                idle_timeout = reply_timeout if received == size else 60
+                if now - last_move > idle_timeout or now - progress.started > timeout:
+                    if received == size:
+                        raise Failure(
+                            "未收到 Windows 确认，请先检查接收目录，避免重复发送。"
+                        )
+                    raise Failure(
+                        f"传输超时或长时间无进展，Windows 已报告接收 "
+                        f"{byte_size(received)} / {byte_size(size)}。请检查连接和接收端版本。"
+                    )
+        finally:
+            if process.poll() is None:
+                process.kill()
+                process.wait()
+            progress.finish()
+        tail = os.pread(errors.fileno(), 8192, max(0, errors.tell() - 8192))
+        return sp.CompletedProcess(command, process.returncode, stderr=tail)
+
+
 def transfer(action, target, request, payload=None, exact=False):
     sending = action in {"write", "testwrite"}
     if not sending and action not in {
@@ -150,7 +260,7 @@ def transfer(action, target, request, payload=None, exact=False):
         bootstrap = (
             "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; "
             f"$b=[byte[]]::new({len(source)});"
-            "$p=[Console]::OpenStandardInput();$n=0;"
+            "$p=Open-ClipWinInput;$n=0;"
             "while($n -lt $b.Length){$r=$p.Read($b,$n,($b.Length-$n));"
             "if($r -le 0){exit 2};$n+=$r};"
             "$gz=[IO.Compression.GZipStream]::new([IO.MemoryStream]::new($b),"
@@ -160,16 +270,23 @@ def transfer(action, target, request, payload=None, exact=False):
         )
         cmd = (
             "powershell.exe -NoLogo -NoProfile -NonInteractive -EncodedCommand "
-            + base64.b64encode(bootstrap.encode("utf-16le")).decode("ascii")
+            + base64.b64encode(
+                ((APP / "stdin.ps1").read_text() + "\n" + bootstrap).encode("utf-16le")
+            ).decode("ascii")
         )
-    p = sp.run(
-        [SESSION, "--run", cmd],
-        check=False,
-        stdin=request,
-        stdout=target,
-        stderr=sp.PIPE,
-        timeout=900 if action in ("read", "write") else 90,
-    )
+    command = [SESSION, "--run", cmd]
+    timeout = 900 if action in ("read", "write") else 90
+    if sending:
+        p = upload(command, request, target, timeout, size)
+    else:
+        p = sp.run(
+            command,
+            check=False,
+            stdin=request,
+            stdout=target,
+            stderr=sp.PIPE,
+            timeout=timeout,
+        )
     for code in re.findall(rb"CW_[A-Z_]+", p.stderr):
         if code.decode() in ERRORS:
             raise Failure(ERRORS[code.decode()])
@@ -190,30 +307,45 @@ def receive(action, target):
 
 
 def send(kind, data, exact=False, test=False):
+    count = len(data) if kind == "files" else 1
+    label = {"files": f"{count} 项文件或文件夹", "image": "图片", "text": "文字"}[kind]
+    print(f"正在打包 {label}…", file=sys.stderr, flush=True)
+    started = time.monotonic()
     with (
         tempfile.TemporaryFile(dir=STATE) as request,
         tempfile.TemporaryFile(dir=STATE) as ack,
     ):
         transfer("testwrite" if test else "write", ack, request, (kind, data), exact)
-        reply = json.loads(ack.read(65536))
-    count = len(data) if kind == "files" else 1
+        try:
+            reply = json.loads(ack.read(65536))
+        except (ValueError, UnicodeError) as exc:
+            raise Failure("Windows 回执格式异常，未能确认是否已保存。") from exc
     if (
         not isinstance(reply, dict)
         or reply.get("published") is not (not test)
         or reply.get("kind") != kind
         or reply.get("count") != count
+        or (
+            kind == "files"
+            and (
+                not isinstance(reply.get("directory"), str)
+                or not reply["directory"].strip()
+            )
+        )
     ):
         raise Failure("Windows 返回的结果与请求不符，请检查剪贴板。")
+    elapsed = time.monotonic() - started
     if test:
         print(f"Ubuntu → Windows · {kind} 样本通过", flush=True)
-    elif kind == "files":
-        print(f"已发送 {count} 项，可在 Windows 文件资源管理器按 Ctrl+V。")
-        print("文件保存在", reply["directory"])
+        return
+    if kind == "files":
+        message = f"已发送 {count} 项，可在 Windows 文件资源管理器按 Ctrl+V。"
     else:
-        print(
-            ("文字" if kind == "text" else "图片")
-            + "已写入 Windows 剪贴板，可按 Ctrl+V。"
-        )
+        message = f"{label}已写入 Windows 剪贴板，可按 Ctrl+V。"
+    print(f"{message}（耗时 {elapsed:.1f} 秒）", flush=True)
+    if kind == "files":
+        print("文件保存在", reply["directory"], flush=True)
+    notify("已发送到 Windows", message, sending=True)
 
 
 def unpack_files(z, folder):
@@ -319,6 +451,12 @@ def self_test(sending):
         if sending:
             for kind, value in outbound.samples(Path(temp_dir)):
                 send(kind, value, test=True)
+                if kind == "files":
+                    # The old tiny fixture never filled the Windows input buffer.
+                    # Keep the two top-level items expected by testwrite.
+                    print("测试 2.17 MiB 文件与中文子目录…", flush=True)
+                    (value[0] / "large.bin").write_bytes(os.urandom(2271300))
+                    send(kind, value, test=True)
             return
         for action in ("sampletext", "sampleimage", "samplefiles"):
             with tempfile.TemporaryFile(dir=STATE) as temp:
@@ -413,18 +551,26 @@ def main():
                 else "--connect",
             ]
         )
+    real_send = sending and not (args.check or args.self_test)
     try:
         with (STATE / "pull.lock").open("a") as lock:
             try:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
                 raise Failure("上一次 Windows 传输仍在进行中，请稍候。") from None
+            if real_send:
+                print("正在检查 Windows 连接…", file=sys.stderr, flush=True)
             ensure_login(args.notify)
             if args.check:
                 probe()
             elif args.self_test:
                 self_test(sending)
             elif sending:
+                print(
+                    "正在读取标准输入…" if args.stdin else "正在读取剪贴板…",
+                    file=sys.stderr,
+                    flush=True,
+                )
                 kind, data = (
                     ("text", sys.stdin.buffer.read(outbound.TEXT_LIMIT + 1))
                     if args.stdin
@@ -436,6 +582,9 @@ def main():
             else:
                 pull(args.notify)
         return 0
+    except KeyboardInterrupt:
+        print("\n操作已取消。若数据已发出，请先核对接收结果。", file=sys.stderr)
+        return 130
     except Failure as e:
         message = str(e)
     except sp.TimeoutExpired:
@@ -453,6 +602,14 @@ def main():
         message = f"传输出错（{type(exc).__name__}），请检查磁盘或在终端运行 fromwin --check。"
     if args.notify:
         notify("Windows F11 提示", message)
+    if real_send:
+        notify(
+            "towin 未确认成功",
+            message
+            if isinstance(message, str) and message in ERRORS.values()
+            else "请查看终端中的具体原因。",
+            sending=True,
+        )
     print(message, file=sys.stderr)
     return 1
 

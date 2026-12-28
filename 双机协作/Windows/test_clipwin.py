@@ -11,6 +11,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 import clipwin
+import incoming
 import outbound
 
 
@@ -71,6 +72,101 @@ class ClipboardTest(unittest.TestCase):
         self.assertEqual(clipwin.received_bytes(raw, 200), 100)
         self.assertEqual(clipwin.received_bytes(raw + b"\n", 200), 105)
         self.assertEqual(clipwin.received_bytes(b"noise CW_RX 106\n", 200), 0)
+
+    def test_each_entry_has_its_own_progress(self):
+        with tempfile.TemporaryFile() as stream:
+            with ZipFile(stream, "w") as z:
+                z.writestr("files/subdir/", b"")
+                z.writestr("files/subdir/a", b"a" * 100)
+                second = stream.tell()
+                z.writestr("files/b", b"b" * 200)
+                end = stream.tell()
+            fd = stream.fileno()
+            progress = incoming.EntryProgress()
+            offset = stream.tell()
+            self.assertIsNone(progress.fraction(fd, 12))
+            self.assertAlmostEqual(progress.fraction(fd, second - 25), 0.75)
+            self.assertIsNone(progress.fraction(fd, second + 3))
+            self.assertAlmostEqual(progress.fraction(fd, end - 150), 0.25)
+            self.assertIsNone(progress.fraction(fd, offset))
+            self.assertEqual(offset, stream.tell())
+
+    def test_unknown_entry_size_has_no_percentage(self):
+        with tempfile.TemporaryFile() as stream:
+            stream.write(b"PK\x03\x04" + b"\0\0\x08" + bytes(11) + b"\x64" + bytes(11))
+            stream.flush()
+            self.assertIsNone(incoming.EntryProgress().fraction(stream.fileno(), 80))
+
+    def test_long_active_download_and_timeout(self):
+        state = self.folder / "progress"
+        with (
+            patch("incoming.time.monotonic", return_value=0) as clock,
+            redirect_stderr(io.StringIO()),
+            incoming.Progress(state, False) as progress,
+            tempfile.TemporaryFile() as stream,
+        ):
+            progress.update(stream.fileno(), 0)
+            clock.return_value = 329
+            self.assertIsNone(progress.timeout())
+            clock.return_value = 330
+            self.assertIn("等待 Windows", progress.timeout())
+            for seconds in range(330, 2300, 60):
+                clock.return_value = seconds
+                progress.update(stream.fileno(), seconds)
+                self.assertIsNone(progress.timeout())
+            self.assertGreater(clock.return_value, 900)
+            self.assertIn("累计", incoming.status(state))
+            self.assertIn("/s", incoming.status(state))
+            clock.return_value += 179
+            self.assertIsNone(progress.timeout())
+            clock.return_value += 1
+            self.assertIn("180 秒", progress.timeout())
+        self.assertFalse(state.exists())
+        state.write_text("old")
+        self.assertIn("没有正在接收", incoming.status(state))
+
+    def test_download_timeout_stops_process(self):
+        with (
+            patch.object(clipwin, "STATE", self.folder),
+            patch.object(incoming, "PREPARE_TIMEOUT", 0.05),
+            redirect_stderr(io.StringIO()),
+            tempfile.TemporaryFile() as request,
+            tempfile.TemporaryFile() as response,
+            incoming.Progress(self.folder / "state", False) as progress,
+            self.assertRaisesRegex(clipwin.Failure, "等待 Windows"),
+        ):
+            clipwin.download(
+                [sys.executable, "-c", "import time; time.sleep(10)"],
+                request,
+                response,
+                progress,
+            )
+
+    def test_pull_does_not_publish_an_incomplete_archive(self):
+        with (
+            patch.object(clipwin, "STATE", self.folder),
+            patch.object(clipwin, "INBOX", self.folder / "inbox"),
+            patch.object(clipwin, "notify") as notify,
+            patch.object(clipwin, "publish") as publish,
+            patch.object(
+                clipwin, "receive", lambda action, dest, progress: dest.write(b"PK")
+            ),
+            incoming.Progress(self.folder / "state", True) as progress,
+        ):
+            with self.assertRaises(clipwin.BadZipFile):
+                clipwin.pull(True, progress)
+            publish.assert_not_called()
+            notify.assert_not_called()
+
+    def test_window_disabled_without_gtk(self):
+        with (
+            patch("incoming.Window", side_effect=ImportError),
+            incoming.Progress(self.folder / "state", True) as progress,
+        ):
+            progress.started -= 5
+            progress.show("prepare", "打包", "等待")
+            self.assertIn("等待", incoming.status(progress.path))
+            self.assertIsNone(progress.window)
 
     def test_local_upload_pump(self):
         data = bytes(range(256)) * 9000

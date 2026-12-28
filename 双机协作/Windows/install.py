@@ -25,6 +25,7 @@ SOURCES = (
     "session",
     "hotkey",
     "outbound.py",
+    "incoming.py",
     "clipwin.py",
 )
 LINKS = ("fromwin", "towin")

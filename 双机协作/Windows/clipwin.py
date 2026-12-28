@@ -21,7 +21,9 @@ from zipfile import BadZipFile, ZipFile
 
 from PIL import Image
 
+import incoming
 import outbound
+from incoming import byte_size
 
 APP = Path(__file__).resolve().parent
 SESSION = APP / "session"
@@ -73,13 +75,6 @@ def notify(title, body, *, sending=False):
         )
     except (OSError, sp.TimeoutExpired):
         pass
-
-
-def byte_size(n):
-    for suffix in ("B", "KiB", "MiB", "GiB"):
-        if n < 1024 or suffix == "GiB":
-            return f"{n:.2f} {suffix}" if suffix != "B" else f"{int(n)} B"
-        n /= 1024
 
 
 class Progress:
@@ -145,7 +140,9 @@ def ensure_login(hotkey):
         return
     if (STATE / "auto").is_file():
         if sp.run([SESSION, "--connect"], check=False, timeout=12).returncode:
-            raise Failure("Windows 暂时离线，正在自动重连。请稍后重试。")
+            raise Failure(
+                "暂时连不上 Windows 的 SSH 服务，正在自动重连。恢复后请重新按 F11 或运行原命令。"
+            )
         return
     if hotkey:
         # Password stays in the native SSH terminal. Never send it to the Python helper.
@@ -224,7 +221,40 @@ def upload(command, request, target, timeout, size):
         return sp.CompletedProcess(command, process.returncode, stderr=tail)
 
 
-def transfer(action, target, request, payload=None, exact=False):
+def download(command, request, target, progress):
+    progress.last_move = time.monotonic()
+    # SSH writes directly to disk. Observe the file without moving its offset
+    # or keeping copies of potentially large files in Python memory.
+    with (
+        tempfile.TemporaryFile(dir=STATE) as errors,
+        sp.Popen(command, stdin=request, stdout=target, stderr=errors) as process,
+    ):
+        try:
+            while True:
+                try:
+                    process.wait(timeout=0.2)
+                except sp.TimeoutExpired:
+                    pass
+                count = os.fstat(target.fileno()).st_size
+                if count > LIMIT + 32 * 1024**2:
+                    raise Failure(ERRORS["CW_LIMIT"])
+                if process.returncode is not None:
+                    if not process.returncode and count:
+                        progress.update(target.fileno(), count)
+                    break
+                progress.update(target.fileno(), count)
+                failure = progress.timeout()
+                if failure:
+                    raise Failure(failure)
+        finally:
+            if process.poll() is None:
+                process.kill()
+                process.wait()
+        tail = os.pread(errors.fileno(), 8192, max(0, errors.tell() - 8192))
+        return sp.CompletedProcess(command, process.returncode, stderr=tail)
+
+
+def transfer(action, target, request, payload=None, exact=False, *, progress=None):
     sending = action in {"write", "testwrite"}
     if not sending and action not in {
         "read",
@@ -275,9 +305,10 @@ def transfer(action, target, request, payload=None, exact=False):
             ).decode("ascii")
         )
     command = [SESSION, "--run", cmd]
-    timeout = 900 if action in ("read", "write") else 90
     if sending:
-        p = upload(command, request, target, timeout, size)
+        p = upload(command, request, target, 900 if action == "write" else 90, size)
+    elif progress is not None:
+        p = download(command, request, target, progress)
     else:
         p = sp.run(
             command,
@@ -285,7 +316,7 @@ def transfer(action, target, request, payload=None, exact=False):
             stdin=request,
             stdout=target,
             stderr=sp.PIPE,
-            timeout=timeout,
+            timeout=90,
         )
     for code in re.findall(rb"CW_[A-Z_]+", p.stderr):
         if code.decode() in ERRORS:
@@ -301,9 +332,9 @@ def transfer(action, target, request, payload=None, exact=False):
     target.seek(0)
 
 
-def receive(action, target):
+def receive(action, target, progress=None):
     with tempfile.TemporaryFile(dir=STATE) as request:
-        transfer(action, target, request)
+        transfer(action, target, request, progress=progress)
 
 
 def send(kind, data, exact=False, test=False):
@@ -348,7 +379,7 @@ def send(kind, data, exact=False, test=False):
     notify("已发送到 Windows", message, sending=True)
 
 
-def unpack_files(z, folder):
+def unpack_files(z, folder, progress=None):
     items = z.infolist()
     total = sum(entry.file_size for entry in items)
     if not 0 < len(items) <= 10000 or total > LIMIT:
@@ -362,6 +393,8 @@ def unpack_files(z, folder):
     stage = Path(tempfile.mkdtemp(prefix=prefix, dir=folder))
     roots = {}
     seen = set()
+    done = 0
+    next_update = 0
     try:
         for info in items:
             path = info.filename
@@ -386,7 +419,12 @@ def unpack_files(z, folder):
             else:
                 dest.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
                 with z.open(info) as src, dest.open("xb") as out:
-                    shutil.copyfileobj(src, out, length=1024 * 1024)
+                    while block := src.read(1024 * 1024):
+                        out.write(block)
+                        done += len(block)
+                        if progress and time.monotonic() >= next_update:
+                            progress.unpack(done, total)
+                            next_update = time.monotonic() + 0.2
                 if dest.stat().st_size != info.file_size:
                     raise Failure("收到的文件不完整，已停止。")
         final = stage.with_name(stage.name.removeprefix(".part-"))
@@ -400,7 +438,7 @@ def unpack_files(z, folder):
     return FILES, uris, final
 
 
-def unpack(data, folder):
+def unpack(data, folder, progress=None):
     # On .NET Framework the ZIP UTF-8 flag can be missing even with UTF-8 names.
     with ZipFile(data, metadata_encoding="utf-8") as z:
         entries = z.infolist()
@@ -418,7 +456,7 @@ def unpack(data, folder):
                         raise Failure("图片过大。")
                     im.verify()
                 return IMAGE, png, None
-        return unpack_files(z, folder)
+        return unpack_files(z, folder, progress)
 
 
 def publish(mime, data):
@@ -459,9 +497,14 @@ def self_test(sending):
                     send(kind, value, test=True)
             return
         for action in ("sampletext", "sampleimage", "samplefiles"):
-            with tempfile.TemporaryFile(dir=STATE) as temp:
-                receive(action, temp)
-                mime, data, dest = unpack(temp, Path(temp_dir))
+            with (
+                tempfile.TemporaryFile(dir=STATE) as temp,
+                incoming.Progress(
+                    Path(temp_dir) / "sample.progress", False
+                ) as progress,
+            ):
+                receive(action, temp, progress)
+                mime, data, dest = unpack(temp, Path(temp_dir), progress)
             if action == "sampletext":
                 ok = mime == TEXT and data == "F11 中文\nOK".encode()
             elif action == "sampleimage":
@@ -488,12 +531,14 @@ def self_test(sending):
             print(f"{action} 校验通过", flush=True)
 
 
-def pull(hotkey):
-    if hotkey:
-        notify("正在从 Windows 取回", "等待完成提示后再按 Ctrl+V。")
+def pull(hotkey, progress):
     with tempfile.TemporaryFile(dir=STATE) as temp:
-        receive("read", temp)
-        mime, data, dest = unpack(temp, INBOX)
+        receive("read", temp, progress)
+        progress.show(
+            "verify", "正在校验接收内容", f"已接收 {byte_size(progress.count)}"
+        )
+        mime, data, dest = unpack(temp, INBOX, progress)
+    progress.show("publish", "正在写入 Ubuntu 剪贴板", "请稍候…")
     try:
         publish(mime, data)
     except (OSError, sp.SubprocessError, Failure):
@@ -501,7 +546,10 @@ def pull(hotkey):
             raise Failure(f"文件已保存到 {dest}，剪贴板写入失败。") from None
         raise Failure("无法写入剪贴板，请确认当前使用 Ubuntu Wayland 桌面。") from None
     if dest:
-        message = f"已取回 {len(data.splitlines())} 项，可在文件管理器按 Ctrl+V。"
+        message = (
+            f"已取回 {len(data.splitlines())} 项，传输 {byte_size(progress.count)}，"
+            f"共用时 {incoming.duration(time.monotonic() - progress.started)}。可在文件管理器按 Ctrl+V。"
+        )
         print(dest)
     else:
         message = ("文字" if mime == TEXT else "图片") + "已就绪，按 Ctrl+V 粘贴。"
@@ -539,7 +587,14 @@ def main():
         parser.set_defaults(notify=False)
     else:
         modes.add_argument("--notify", action="store_true", help="快捷键模式")
+        modes.add_argument(
+            "--progress", action="store_true", help="查看当前 F11 接收进度，不发起传输"
+        )
     args = parser.parse_args()
+    progress_path = STATE / "incoming.progress"
+    if not sending and args.progress:
+        print(incoming.status(progress_path))
+        return 0
     if args.disconnect or args.status or args.connect:
         return sp.call(
             [
@@ -560,7 +615,18 @@ def main():
                 raise Failure("上一次 Windows 传输仍在进行中，请稍候。") from None
             if real_send:
                 print("正在检查 Windows 连接…", file=sys.stderr, flush=True)
-            ensure_login(args.notify)
+            if not (sending or args.check or args.self_test):
+                with incoming.Progress(progress_path, args.notify) as progress:
+                    progress.show("login", "正在连接 Windows", "检查 SSH 连接…")
+                    if args.notify:
+                        notify(
+                            "正在从 Windows 取回",
+                            "大文件会显示进度窗口。也可运行 fromwin --progress 查看。",
+                        )
+                    ensure_login(args.notify)
+                    pull(args.notify, progress)
+                return 0
+            ensure_login(False)
             if args.check:
                 probe()
             elif args.self_test:
@@ -579,8 +645,6 @@ def main():
                 if args.stdin and len(data) > outbound.TEXT_LIMIT:
                     raise Failure("标准输入超过 32 MiB。")
                 send(kind, data, args.exact)
-            else:
-                pull(args.notify)
         return 0
     except KeyboardInterrupt:
         print("\n操作已取消。若数据已发出，请先核对接收结果。", file=sys.stderr)

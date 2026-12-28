@@ -14,6 +14,15 @@
 - 每批最多 2 GiB、1 万个目录及文件。文字上限 32 MiB，图片上限 128 MiB、6400 万像素。合并打包需要临时空间。目录中的隐藏文件也会传输。含符号链接、网络盘、仅在线文件或 Windows 不支持的名称时，请先整理。多个同名项目请分批传输。
 - Windows 需以同一 SSH 账户登录图形桌面。两端都无需常驻剪贴板监听。Windows 端每次只在已登录桌面执行一项临时任务，交互会话通过 [Windows 任务计划程序](https://learn.microsoft.com/en-us/windows/win32/taskschd/taskschedulerschema-logontype-simpletype) 选定。[写入剪贴板](https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.clipboard.setdataobject)时保留数据供任务结束后粘贴。
 
+### 在 Ubuntu 查看 F11 取回进度
+
+1. Windows 选中文件并按 Ctrl+C，Ubuntu 单按一次 F11。小任务直接提示结果。等待打包约 4 秒或收到大文件时，会显示进度窗口。打包期间还没有数据，暂时没有传输速度。
+2. 进度条按压缩包中**当前文件**的字节计算。多个文件会分别计数。累计接收量包含压缩包开销，速度按最近约 5 秒估算。如果还不知道当前文件大小，窗口只显示阶段及已知数据。
+3. 关闭进度窗口后仍会继续接收。运行 `fromwin --progress` 可查看当前状态，运行 `watch -n 1 fromwin --progress` 可每秒刷新。按 Ctrl+C 退出查看不会中断 F11。状态只包含阶段、计数和时间，结束后清除。
+4. 等「已从 Windows 取回」通知后再按 Ctrl+V。文件会经过校验和解压。出错时请查看通知，避免连续按 F11。
+
+F11 在持续收到数据时没有 15 分钟总时限。Ubuntu 最多等待 330 秒接收第一批数据，开始接收后连续 180 秒没有新增数据才触发接收超时。Windows 打包仍有约 290 秒的单独限制。SSH 断线可能更早结束传输，自动重连只恢复连接，需在恢复后重新按 F11。此调整不改变 `towin` 的发送超时。
+
 ### 判断文件是否发成功
 
 1. 在 Ubuntu 文件管理器中选中文件或目录，按 Ctrl+C，再在终端手打 `towin` 并回车。
@@ -38,7 +47,7 @@ if (Test-Path -LiteralPath $inbox -PathType Container) {
 
 ## 安装到一台新 Ubuntu
 
-适用于 Ubuntu 24.04 GNOME Wayland、Python 3.12 和已启用 OpenSSH 的 Windows 桌面。两台电脑应在可信网络或专用组网中相互可达，使用默认 SSH 端口 22。Ubuntu 需要 `openssh-client`、`wl-clipboard`、`python3-pil`、`python3-gi`、`libnotify-bin`、`gnome-terminal`。Windows 使用自带的 Windows PowerShell 5.1、任务计划程序和 .NET。只安装本机缺少的依赖。
+适用于 Ubuntu 24.04 GNOME Wayland、Python 3.12 和已启用 OpenSSH 的 Windows 桌面。两台电脑应在可信网络或专用组网中相互可达，使用默认 SSH 端口 22。Ubuntu 需要 `openssh-client`、`wl-clipboard`、`python3-pil`、`python3-gi`、`libnotify-bin`、`gnome-terminal`。可选的 F11 进度窗口依赖 `gir1.2-gtk-3.0`。没有 GTK 时仍可用 `fromwin --progress`。Windows 使用自带的 Windows PowerShell 5.1、任务计划程序和 .NET。只安装本机缺少的依赖。
 
 在 Windows 的 PowerShell 查看计算机名、桌面账号和 ED25519 主机指纹。指纹只复制以 `SHA256:` 开头的那一段。
 
